@@ -468,6 +468,15 @@ export const vori = {
     href: "https://www.vori.com/releases-2026",
     linkLabel: "Explore the 2026 releases",
   },
+  emails: {
+    heading: "Drove adoption and expansion with lifecycle email",
+    text: "Kept customers using more of Vori after they signed, with launch emails that brought them into new products like Chip, release emails that cross-sold new tools as how-to guides, and a year-in-review that drove feedback and referrals.",
+    items: [
+      { src: "/images/email/chip-top.jpg", subject: "Too much on your plate? Let Chip handle it.", tag: "Category launch", caption: "Introducing Chip", alt: "Vori email introducing Chip, an AI virtual employee built into the Vori Back Office" },
+      { src: "/images/email/shelf-top.jpg", subject: "Design your shelf tags in Vori", tag: "Cross-sell", caption: "Product release: shelf tag design", alt: "Vori product release email for shelf tag design, with a 3-step how-to" },
+      { src: "/images/email/releases-top.jpg", subject: "You told us. We built it.", tag: "Retention", caption: "2026 year in review", alt: "Vori 2026 year-in-review email thanking grocers and touring the year's releases" },
+    ],
+  },
 };
 
 export type Highlight = {

@@ -602,7 +602,37 @@ export default function Home() {
                 ))}
               </ol>
             </div>
-            
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">10</span>
+                {vori.emails.heading}
+              </h3>
+              <p className="launch-text screens-text">{vori.emails.text}</p>
+              <div className="ema">
+                {vori.emails.items.map((e) => (
+                  <figure key={e.src} className="emc">
+                    <div className="em-win">
+                      <div className="em-bar">
+                        <i className="em-av" aria-hidden="true">V</i>
+                        <div>
+                          <b>Vori</b>
+                          <span>{e.subject}</span>
+                        </div>
+                      </div>
+                      <div className="em-crop">
+                        <img src={e.src} alt={e.alt} loading="lazy" {...imgDims(e.src)} />
+                      </div>
+                    </div>
+                    <figcaption>
+                      <span className="ad-tag">{e.tag}</span>
+                      {e.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+
             </Collapsible>
           </section>
 
