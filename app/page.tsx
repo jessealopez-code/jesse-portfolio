@@ -422,79 +422,6 @@ export default function Home() {
             <div className="vori-block">
               <h3 className="vori-subhead">
                 <span className="vori-num">02</span>
-                {vori.chip.heading}
-              </h3>
-              <div className="launch">
-                <div className="launch-media chip-section-media">
-                  <img src={vori.chip.image} alt={vori.chip.alt} loading="lazy" {...imgDims(vori.chip.image)} />
-                </div>
-                <div className="launch-body">
-                  <ul className="cases-uses" data-reveal>
-                    {vori.chip.points.map((pt) => (
-                      <li key={pt.title}>
-                        <h4>{pt.title}</h4>
-                        <p>{pt.text}</p>
-                      </li>
-                    ))}
-                  </ul>
-                  <SmartLink href={vori.chip.href} className="highlight-link">
-                    {vori.chip.linkLabel} →
-                  </SmartLink>
-                </div>
-              </div>
-            </div>
-
-            <div className="vori-block">
-              <h3 className="vori-subhead">
-                <span className="vori-num">03</span>
-                {vori.content.heading}
-              </h3>
-              <div className="vori-grid-2" data-reveal>
-                {vori.content.items.map((item) => (
-                  <Magazine
-                    key={item.title}
-                    title={item.title}
-                    text={item.text}
-                    cover={item.cover}
-                    dir={item.pagesDir}
-                    count={item.pageCount}
-                    href={item.href}
-                    linkLabel={item.linkLabel}
-                  />
-                ))}
-              </div>
-            </div>
-
-            <div className="vori-block">
-              <h3 className="vori-subhead">
-                <span className="vori-num">04</span>
-                {vori.caseStudies.heading}
-              </h3>
-              <div className="cases-wrap">
-                <div className="cases-text">
-                  <p className="launch-text">{vori.caseStudies.intro}</p>
-                  <ul className="cases-uses" data-reveal>
-                    {vori.caseStudies.uses.map((u) => (
-                      <li key={u.title}>
-                        <h4>{u.title}</h4>
-                        <p>{u.text}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="vori-cases" data-reveal>
-                  {vori.caseStudies.items.map((c) => (
-                    <a key={c.image} href={c.href} target="_blank" rel="noopener noreferrer" className="vori-case-link">
-                      <img src={c.image} alt={c.alt} loading="lazy" className="vori-case" {...imgDims(c.image)} />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="vori-block">
-              <h3 className="vori-subhead">
-                <span className="vori-num">05</span>
                 {vori.ads.heading}
               </h3>
               <p className="launch-text screens-text">{vori.ads.text}</p>
@@ -503,7 +430,7 @@ export default function Home() {
 
             <div className="vori-block">
               <h3 className="vori-subhead">
-                <span className="vori-num">06</span>
+                <span className="vori-num">03</span>
                 {vori.press.heading}
               </h3>
               <p className="launch-text screens-text">{vori.press.text}</p>
@@ -516,7 +443,15 @@ export default function Home() {
 
             <div className="vori-block">
               <h3 className="vori-subhead">
-                <span className="vori-num">07</span>
+                <span className="vori-num">04</span>
+                {vori.videos.heading}
+              </h3>
+              <VideoGrid items={vori.videos.items} label="Vori video" />
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">05</span>
                 {vori.blog.heading}
               </h3>
               <p className="launch-text screens-text">{vori.blog.text}</p>
@@ -562,10 +497,75 @@ export default function Home() {
 
             <div className="vori-block">
               <h3 className="vori-subhead">
-                <span className="vori-num">08</span>
-                {vori.videos.heading}
+                <span className="vori-num">06</span>
+                {vori.content.heading}
               </h3>
-              <VideoGrid items={vori.videos.items} label="Vori video" />
+              <div className="vori-grid-2" data-reveal>
+                {vori.content.items.map((item) => (
+                  <Magazine
+                    key={item.title}
+                    title={item.title}
+                    text={item.text}
+                    cover={item.cover}
+                    dir={item.pagesDir}
+                    count={item.pageCount}
+                    href={item.href}
+                    linkLabel={item.linkLabel}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">07</span>
+                {vori.caseStudies.heading}
+              </h3>
+              <div className="cases-wrap">
+                <div className="cases-text">
+                  <p className="launch-text">{vori.caseStudies.intro}</p>
+                  <ul className="cases-uses" data-reveal>
+                    {vori.caseStudies.uses.map((u) => (
+                      <li key={u.title}>
+                        <h4>{u.title}</h4>
+                        <p>{u.text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="vori-cases" data-reveal>
+                  {vori.caseStudies.items.map((c) => (
+                    <a key={c.image} href={c.href} target="_blank" rel="noopener noreferrer" className="vori-case-link">
+                      <img src={c.image} alt={c.alt} loading="lazy" className="vori-case" {...imgDims(c.image)} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">08</span>
+                {vori.chip.heading}
+              </h3>
+              <div className="launch">
+                <div className="launch-media chip-section-media">
+                  <img src={vori.chip.image} alt={vori.chip.alt} loading="lazy" {...imgDims(vori.chip.image)} />
+                </div>
+                <div className="launch-body">
+                  <ul className="cases-uses" data-reveal>
+                    {vori.chip.points.map((pt) => (
+                      <li key={pt.title}>
+                        <h4>{pt.title}</h4>
+                        <p>{pt.text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <SmartLink href={vori.chip.href} className="highlight-link">
+                    {vori.chip.linkLabel} →
+                  </SmartLink>
+                </div>
+              </div>
             </div>
 
             <div className="vori-block">
@@ -602,6 +602,7 @@ export default function Home() {
                 ))}
               </ol>
             </div>
+            
             </Collapsible>
           </section>
 

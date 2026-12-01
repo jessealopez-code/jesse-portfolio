@@ -3622,7 +3622,7 @@ img {
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
-  aspect-ratio: 16 / 7;
+  aspect-ratio: 2.65 / 1; /* fits the tallest article header; others sit centered on white */
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .bp-card:hover .bp-img {
@@ -3632,8 +3632,7 @@ img {
 .bp-img img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: left top;
+  object-fit: contain;
 }
 .bp-cap {
   margin-top: 10px;
