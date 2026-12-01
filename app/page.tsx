@@ -612,6 +612,10 @@ export default function Home() {
               <div className="ema">
                 {vori.emails.items.map((e) => (
                   <figure key={e.src} className="emc">
+                    <figcaption>
+                      <span className="ad-tag">{e.tag}</span>
+                      {e.caption}
+                    </figcaption>
                     <div className="em-win">
                       <div className="em-bar">
                         <i className="em-av" aria-hidden="true">V</i>
@@ -624,10 +628,6 @@ export default function Home() {
                         <img src={e.src} alt={e.alt} loading="lazy" {...imgDims(e.src)} />
                       </div>
                     </div>
-                    <figcaption>
-                      <span className="ad-tag">{e.tag}</span>
-                      {e.caption}
-                    </figcaption>
                   </figure>
                 ))}
               </div>

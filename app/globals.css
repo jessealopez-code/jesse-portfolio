@@ -3720,7 +3720,7 @@ img {
   pointer-events: none;
 }
 .emc figcaption {
-  margin-top: 12px;
+  margin-bottom: 14px;
   font-size: 14px;
   line-height: 1.4;
   color: var(--text);
