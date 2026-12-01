@@ -381,6 +381,24 @@ export const vori = {
       { src: "/images/ads/ad-shelf-tags.jpg", alt: "Vori Meta ad: Your POS can design and print this", tag: "Product", caption: "“Your POS can design & print this”" },
     ],
   },
+  press: {
+    heading: "Scaled awareness and credibility through trade publications",
+    text: "Partnered with Progressive Grocer to put Vori's research and point of view in front of independent grocery operators, from original industry research to practical how-to guides, building credibility in the publications operators already read.",
+    items: [
+      {
+        src: "/images/press/pg-tasks-full.jpg",
+        alt: "Progressive Grocer article: 10 Manual Tasks Independent Grocers Should Digitize First",
+        title: "10 Manual Tasks Independent Grocers Should Digitize First",
+        href: "https://progressivegrocer.com/10-manual-tasks-independent-grocers-should-digitize-first",
+      },
+      {
+        src: "/images/press/pg-study-full.jpg",
+        alt: "Progressive Grocer article: The 2026 Independent Grocery Operator Study: What Operators Told Us",
+        title: "The 2026 Independent Grocery Operator Study",
+        href: "https://progressivegrocer.com/2026-independent-grocery-operator-study-what-operators-told-us",
+      },
+    ],
+  },
   caseStudies: {
     heading: "Customer stories that prove the value",
     intro: "Built a library of customer stories from stores like our prospects' — then put them to work at every stage of the funnel to drive consideration and conversion.",

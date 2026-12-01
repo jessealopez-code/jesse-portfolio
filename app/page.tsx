@@ -26,6 +26,7 @@ import ImageZoom from "./components/ImageZoom";
 import AnchorFix from "./components/AnchorFix";
 import StickyHeader from "./components/StickyHeader";
 import PricingToggle from "./components/PricingToggle";
+import ArticleWindow from "./components/ArticleWindow";
 import { imgDims } from "@/lib/dims";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -503,6 +504,19 @@ export default function Home() {
             <div className="vori-block">
               <h3 className="vori-subhead">
                 <span className="vori-num">06</span>
+                {vori.press.heading}
+              </h3>
+              <p className="launch-text screens-text">{vori.press.text}</p>
+              <div className="aw-grid" data-reveal>
+                {vori.press.items.map((a) => (
+                  <ArticleWindow key={a.href} {...a} host="progressivegrocer.com" source="Progressive Grocer" />
+                ))}
+              </div>
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">07</span>
                 {vori.videos.heading}
               </h3>
               <VideoGrid items={vori.videos.items} label="Vori video" />
@@ -510,7 +524,7 @@ export default function Home() {
 
             <div className="vori-block">
               <h3 className="vori-subhead">
-                <span className="vori-num">07</span>
+                <span className="vori-num">08</span>
                 {vori.launches.heading}
               </h3>
               <div className="launch">
