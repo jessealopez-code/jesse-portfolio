@@ -469,7 +469,7 @@ export const vori = {
     linkLabel: "Explore the 2026 releases",
   },
   emails: {
-    heading: "Drove adoption and expansion with lifecycle email",
+    heading: "Drove adoption and expansion with email marketing",
     text: "Kept customers using more of Vori after they signed, with launch emails that brought them into new products like Chip, release emails that cross-sold new tools as how-to guides, and a year-in-review that drove feedback and referrals.",
     items: [
       { src: "/images/email/chip-top.jpg", subject: "Too much on your plate? Let Chip handle it.", tag: "Category launch", caption: "Introducing Chip", alt: "Vori email introducing Chip, an AI virtual employee built into the Vori Back Office" },
