@@ -35,8 +35,8 @@ export default function ArticleWindow({ src, alt, host, href, source, title }: P
           <span className="aw-hint-tap">Tap to read</span>
         </span>
       </div>
-      <a className="aw-cap" href={href} target="_blank" rel="noopener noreferrer">
-        <b>{source}</b> · {title} <span aria-hidden="true">↗</span>
+      <a className="highlight-link aw-cap" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${title}, read on ${source}`}>
+        Read on {source} →
       </a>
     </article>
   );

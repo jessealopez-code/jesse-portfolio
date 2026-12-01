@@ -3510,16 +3510,6 @@ img {
 .aw-cap {
   display: inline-block;
   margin-top: 14px;
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--text);
-  text-decoration: none;
-}
-.aw-cap b {
-  color: #c8102e;
-}
-.aw-cap:hover {
-  text-decoration: underline;
 }
 @media (max-width: 767px) {
   .aw-grid {
@@ -3648,8 +3638,8 @@ img {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6d4aff;
-  background: rgba(109, 74, 255, 0.1);
+  color: var(--accent);
+  background: rgba(37, 99, 217, 0.1);
   padding: 4px 9px;
   border-radius: 999px;
 }
@@ -3668,7 +3658,4 @@ img {
   .bp-card {
     flex: 0 0 78%;
   }
-}
-.bp .aw-cap b {
-  color: #6d4aff;
 }
