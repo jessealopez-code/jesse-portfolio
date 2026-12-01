@@ -4,10 +4,18 @@
 import { useEffect, useRef, useState } from "react";
 import { imgDims } from "@/lib/dims";
 
-type Screen = { src: string; alt: string };
+type Screen = { src: string; alt: string; tag?: string; caption?: string };
 
 /** A row of app screens: arrows on desktop, swipe + dots on phones. */
-export default function ScreenCarousel({ screens, label }: { screens: Screen[]; label: string }) {
+export default function ScreenCarousel({
+  screens,
+  label,
+  variant = "screens",
+}: {
+  screens: Screen[];
+  label: string;
+  variant?: "screens" | "ads";
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -69,7 +77,7 @@ export default function ScreenCarousel({ screens, label }: { screens: Screen[]; 
   const by = (dir: number) => ref.current?.scrollBy({ left: dir * step(), behavior: "smooth" });
 
   return (
-    <div className="screens">
+    <div className={`screens${variant === "ads" ? " screens--ads" : ""}`}>
       <div className="screens-nav">
         <button type="button" className="btn-round" aria-label="Previous screens" onClick={() => by(-1)} disabled={atStart}>
           ←
@@ -90,9 +98,29 @@ export default function ScreenCarousel({ screens, label }: { screens: Screen[]; 
           aria-label={label}
           data-reveal
         >
-          {screens.map((s) => (
-            <img key={s.src} src={s.src} alt={s.alt} loading="lazy" draggable={false} data-zoom {...imgDims(s.src)} />
-          ))}
+          {variant === "ads"
+            ? screens.map((s) => (
+                <figure key={s.src} className="ad">
+                  <div className="ad-post">
+                    <div className="ad-top" aria-hidden="true">
+                      <i className="ad-av">V</i>
+                      <div>
+                        <b>Vori</b>
+                        <small>Sponsored</small>
+                      </div>
+                      <span className="ad-dots">···</span>
+                    </div>
+                    <img src={s.src} alt={s.alt} loading="lazy" draggable={false} data-zoom {...imgDims(s.src)} />
+                  </div>
+                  <figcaption>
+                    {s.tag ? <span className="ad-tag">{s.tag}</span> : null}
+                    {s.caption}
+                  </figcaption>
+                </figure>
+              ))
+            : screens.map((s) => (
+                <img key={s.src} src={s.src} alt={s.alt} loading="lazy" draggable={false} data-zoom {...imgDims(s.src)} />
+              ))}
         </div>
       </div>
       <div className="screens-dots">

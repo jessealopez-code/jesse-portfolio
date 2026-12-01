@@ -367,6 +367,20 @@ export const vori = {
       },
     ],
   },
+  ads: {
+    heading: "Drove pipeline with always-on Meta campaigns",
+    text: "In partnership with Pearmill, built a paid social engine to reach independent grocery operators on Meta. Ruthlessly tested new concepts — pain points, proof, offers, and product moments — then cut what didn't work and scaled the winners to grow the account.",
+    items: [
+      { src: "/images/ads/ad-five-systems.jpg", alt: "Vori Meta ad: Your supermarket shouldn't need five systems for one price change", tag: "Pain point", caption: "“Five systems for one price change”" },
+      { src: "/images/ads/ad-invoices.jpg", alt: "Vori Meta ad: It's 2026. And you're still checking invoices line by line?", tag: "Pain point", caption: "“Still checking invoices line by line?”" },
+      { src: "/images/ads/ad-five-months.jpg", alt: "Vori Meta ad: This is what 5 months with Vori could look like", tag: "Proof", caption: "“What 5 months with Vori could look like”" },
+      { src: "/images/ads/ad-ncr-switch.jpg", alt: "Vori Meta ad: By switching from NCR ScanMaster to Vori", tag: "Proof", caption: "“By switching from NCR to Vori”" },
+      { src: "/images/ads/ad-zero-down.jpg", alt: "Vori Meta ad: Modernize your grocery store without the upfront costs", tag: "Offer", caption: "“$0 down · 0% interest”" },
+      { src: "/images/ads/ad-playbook.jpg", alt: "Vori Meta ad: The Modern Grocery Playbook", tag: "Offer", caption: "“If you read one thing about grocery…”" },
+      { src: "/images/ads/ad-flash-sale.jpg", alt: "Vori Meta ad: Vori makes it easy to set up promos on the fly", tag: "Product", caption: "“Set up promos on the fly”" },
+      { src: "/images/ads/ad-shelf-tags.jpg", alt: "Vori Meta ad: Your POS can design and print this", tag: "Product", caption: "“Your POS can design & print this”" },
+    ],
+  },
   caseStudies: {
     heading: "Customer stories that prove the value",
     intro: "Built a library of customer stories from stores like our prospects' — then put them to work at every stage of the funnel to drive consideration and conversion.",

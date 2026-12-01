@@ -494,6 +494,15 @@ export default function Home() {
             <div className="vori-block">
               <h3 className="vori-subhead">
                 <span className="vori-num">05</span>
+                {vori.ads.heading}
+              </h3>
+              <p className="launch-text screens-text">{vori.ads.text}</p>
+              <ScreenCarousel screens={vori.ads.items} label="Vori Meta ads" variant="ads" />
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">06</span>
                 {vori.videos.heading}
               </h3>
               <VideoGrid items={vori.videos.items} label="Vori video" />
@@ -501,7 +510,7 @@ export default function Home() {
 
             <div className="vori-block">
               <h3 className="vori-subhead">
-                <span className="vori-num">06</span>
+                <span className="vori-num">07</span>
                 {vori.launches.heading}
               </h3>
               <div className="launch">

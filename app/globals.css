@@ -3347,3 +3347,86 @@ img {
     scroll-margin-top: 64px;
   }
 }
+
+/* ── Vori Meta ads carousel ── */
+.screens--ads .screens-track {
+  gap: 22px;
+}
+.screens--ads .screens-track > .ad {
+  flex: 0 0 calc((100% - 3 * 22px) / 3.5);
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.ad-post {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(18, 18, 18, 0.08);
+}
+.ad-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.ad-av {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #121212;
+  color: #fff;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ad-top b {
+  display: block;
+  font-size: 13px;
+  color: #121212;
+  line-height: 1.1;
+}
+.ad-top small {
+  font-size: 11px;
+  color: #777;
+}
+.ad-dots {
+  margin-left: auto;
+  color: #999;
+  letter-spacing: 1px;
+}
+.ad-post img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.screens--ads figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+.ad-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(37, 99, 217, 0.1);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+@media (max-width: 767px) {
+  .screens--ads .screens-track > .ad {
+    flex: 0 0 78%;
+  }
+}
