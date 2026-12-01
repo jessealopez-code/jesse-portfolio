@@ -517,6 +517,52 @@ export default function Home() {
             <div className="vori-block">
               <h3 className="vori-subhead">
                 <span className="vori-num">07</span>
+                {vori.blog.heading}
+              </h3>
+              <p className="launch-text screens-text">{vori.blog.text}</p>
+              <div className="bp">
+                <ArticleWindow
+                  {...vori.blog.featured}
+                  host="vori.com/blog/what-is-a-grocery-operating-system"
+                  source="The Grocer’s Playbook"
+                />
+                <div className="bp-feats" data-reveal>
+                  <p className="bp-label">{vori.blog.featuresLabel}</p>
+                  {vori.blog.features.map((f) => (
+                    <div key={f.title} className="bp-f">
+                      <svg
+                        viewBox="0 0 256 256"
+                        fill="currentColor"
+                        aria-hidden="true"
+                        dangerouslySetInnerHTML={{ __html: icons[f.icon] ?? "" }}
+                      />
+                      <div>
+                        <b>{f.title}</b>
+                        <span>{f.text}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <p className="bp-label bp-label--row">Sample articles</p>
+              <div className="bp-row">
+                {vori.blog.articles.map((a) => (
+                  <a key={a.href} className="bp-card" href={a.href} target="_blank" rel="noopener noreferrer">
+                    <span className="bp-img">
+                      <img src={a.image} alt="" loading="lazy" {...imgDims(a.image)} />
+                    </span>
+                    <span className="bp-cap">
+                      <span className="bp-tag">{a.tag}</span>
+                      {a.title}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">08</span>
                 {vori.videos.heading}
               </h3>
               <VideoGrid items={vori.videos.items} label="Vori video" />
@@ -524,7 +570,7 @@ export default function Home() {
 
             <div className="vori-block">
               <h3 className="vori-subhead">
-                <span className="vori-num">08</span>
+                <span className="vori-num">09</span>
                 {vori.launches.heading}
               </h3>
               <div className="launch">

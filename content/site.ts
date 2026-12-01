@@ -399,6 +399,31 @@ export const vori = {
       },
     ],
   },
+  blog: {
+    heading: "Relaunched the blog as The Grocer’s Playbook",
+    text: "Rebuilt the blog into an education hub for independent grocers researching how to run a better store, meeting prospects early in the funnel with practical guides, explainers, and original research. Redesigned the article template, structure, and schema to improve the reading experience and maximize visibility in search and AI answer engines.",
+    featured: {
+      src: "/images/blog/grocery-os-full.jpg",
+      alt: "Vori blog article: What is a grocery operating system?",
+      title: "What is a grocery operating system?",
+      href: "https://www.vori.com/blog/what-is-a-grocery-operating-system",
+    },
+    featuresLabel: "Built for search and answer engines",
+    features: [
+      { icon: "list-bullets", title: "Table of contents", text: "Sticky navigation so readers jump straight to what they need." },
+      { icon: "list-checks", title: "Key takeaways", text: "A summary up top that readers skim and AI answer engines quote." },
+      { icon: "table", title: "Comparison tables", text: "Scannable answers to the “X vs Y” questions buyers search." },
+      { icon: "question", title: "FAQ schema", text: "Structured Q&A marked up for rich results and AI answers." },
+      { icon: "seal-check", title: "E-E-A-T bylines", text: "A named author with real expertise on every article." },
+    ],
+    articles: [
+      { image: "/images/blog/hdr-grocery-os.jpg", tag: "Explained", title: "What is a grocery operating system?", href: "https://www.vori.com/blog/what-is-a-grocery-operating-system" },
+      { image: "/images/blog/hdr-shared-data.jpg", tag: "Explained", title: "POS, Pricing, Inventory, Loyalty: Why Your Grocery Tools Need to Share the Same Data", href: "https://www.vori.com/blog/why-grocery-tools-need-to-share-data" },
+      { image: "/images/blog/hdr-margins.jpg", tag: "Practical Guide", title: "5 Strategies to Boost Grocery Store Margins in a Competitive Market", href: "https://www.vori.com/blog/5-strategies-to-boost-grocery-store-margins" },
+      { image: "/images/blog/hdr-back-office.jpg", tag: "Practical Guide", title: "Step-by-Step Guide to Digitizing Back Office Operations", href: "https://www.vori.com/blog/digitizing-grocery-back-office-operations" },
+      { image: "/images/blog/hdr-ai-in-grocery.jpg", tag: "Benchmark Report", title: "AI in grocery: 70% are planning for it, 13% are using it", href: "https://www.vori.com/blog/ai-in-grocery" },
+    ],
+  },
   caseStudies: {
     heading: "Customer stories that prove the value",
     intro: "Built a library of customer stories from stores like our prospects' — then put them to work at every stage of the funnel to drive consideration and conversion.",

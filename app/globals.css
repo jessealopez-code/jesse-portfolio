@@ -3553,3 +3553,123 @@ img {
     display: inline;
   }
 }
+
+/* ── The Grocer's Playbook ── */
+.bp {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 36px;
+  margin-top: 28px;
+  align-items: start;
+}
+.bp .aw-scroll {
+  height: 620px;
+}
+.bp-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.bp-label--row {
+  margin-top: 40px;
+}
+.bp-f {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.bp-f svg {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  flex-shrink: 0;
+  color: var(--accent);
+  background: rgba(37, 99, 217, 0.1);
+  border-radius: 10px;
+}
+.bp-f b {
+  display: block;
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+.bp-f span {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+.bp-row {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding-bottom: 8px;
+}
+.bp-card {
+  flex: 0 0 calc((100% - 3 * 18px) / 3.4);
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: var(--text);
+}
+.bp-img {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 7;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.bp-card:hover .bp-img {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(18, 18, 18, 0.1);
+}
+.bp-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.bp-cap {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+.bp-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6d4aff;
+  background: rgba(109, 74, 255, 0.1);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+@media (max-width: 767px) {
+  .bp {
+    grid-template-columns: 1fr;
+  }
+  .bp .aw-scroll {
+    height: 460px;
+  }
+  .bp-row {
+    margin: 0 -20px;
+    padding: 0 20px 8px;
+    scrollbar-width: none;
+  }
+  .bp-card {
+    flex: 0 0 78%;
+  }
+}
+.bp .aw-cap b {
+  color: #6d4aff;
+}
