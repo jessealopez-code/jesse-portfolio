@@ -574,7 +574,7 @@ export const brex = {
     ],
     audienceHeading: "Landed value for employees, managers and finance teams",
     audiences: [
-      { title: "Employees", image: "/images/brex/brex-ai-employees.jpg", phoneImage: "/images/brex/brex-ai-employees-phone.jpg", alt: "AI for employees: Give every employee their own assistant." },
+      { title: "Employees", image: "/images/brex/brex-ai-employees.jpg", phoneCards: ["/images/brex/brex-ai-employees-1.jpg", "/images/brex/brex-ai-employees-2.jpg", "/images/brex/brex-ai-employees-3.jpg", "/images/brex/brex-ai-employees-4.jpg"], alt: "AI for employees: Give every employee their own assistant." },
       { title: "Managers", image: "/images/brex/brex-ai-managers.jpg", alt: "AI for managers: Review only the expenses that need it." },
       { title: "Finance teams", image: "/images/brex/brex-ai-finance.jpg", alt: "AI for finance teams: Speed up decision making with AI-powered insights." },
     ],

@@ -3882,4 +3882,9 @@ img {
 .brx-arch { background: #121317; }
 .btabs--shots .btabs-media { background: #111; }
 .brx-acct-video .vcap { text-align: center; align-items: center; }
-.btabs-media picture { display: contents; }
+.btabs-cards { display: none; }
+@media (max-width: 767px) {
+  .btabs--shots .btabs-media:has(.btabs-cards) { display: block; background: transparent; border-radius: 0; overflow: visible; }
+  .btabs-desk { display: none !important; }
+  .btabs--shots .btabs-media .btabs-cards > img { display: block; flex: 0 0 84%; width: 84%; max-width: none; max-height: none; height: auto; border-radius: 16px; border: 1px solid #2c2c30; }
+}

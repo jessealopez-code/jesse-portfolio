@@ -4,8 +4,9 @@
 import { useRef, useState } from "react";
 import { imgDims } from "@/lib/dims";
 import { icons } from "@/lib/icons";
+import CardRail from "./CardRail";
 
-export type BrexTab = { title: string; icon?: string; text?: string; image: string; phoneImage?: string; alt?: string };
+export type BrexTab = { title: string; icon?: string; text?: string; image: string; phoneCards?: string[]; alt?: string };
 
 /**
  * "rows": icon + title tabs on the left, the chosen use case (copy + visual) on the right — Brex's own row layout.
@@ -74,14 +75,21 @@ export default function BrexTabs({ items, label, variant }: { items: BrexTab[]; 
               </div>
             ) : null}
             <div className="btabs-media">
-              {t.phoneImage ? (
-                <picture>
-                  <source media="(max-width: 767px)" srcSet={t.phoneImage} {...imgDims(t.phoneImage)} />
-                  <img src={t.image} alt={t.alt ?? t.title} loading="lazy" {...imgDims(t.image)} />
-                </picture>
-              ) : (
-                <img src={t.image} alt={t.alt ?? t.title} loading="lazy" data-zoom {...imgDims(t.image)} />
-              )}
+              <img
+                className={t.phoneCards ? "btabs-desk" : undefined}
+                src={t.image}
+                alt={t.alt ?? t.title}
+                loading="lazy"
+                data-zoom
+                {...imgDims(t.image)}
+              />
+              {t.phoneCards ? (
+                <CardRail className="btabs-cards" label={`${t.title}: Brex AI`}>
+                  {t.phoneCards.map((src) => (
+                    <img key={src} src={src} alt="" loading="lazy" {...imgDims(src)} />
+                  ))}
+                </CardRail>
+              ) : null}
             </div>
           </div>
         ))}
