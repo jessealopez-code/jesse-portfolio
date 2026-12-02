@@ -52,6 +52,9 @@ const deepDives = [
 
 const deepFor: Record<string, string> = Object.fromEntries(deepDives.map((d) => [d.company, d.id]));
 
+/** Turns **bold** markers in short copy into <strong>. */
+const rich = (t: string) => t.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+
 const renderHighlight = (h: Highlight) => (
               <div key={h.title} className="highlight" id={`deep-${companyId(h.company).slice(3)}`}>
                 <div className="highlight-head">
@@ -183,6 +186,53 @@ const renderHighlight = (h: Highlight) => (
                             ))}
                           </CardRail>
                         </div>
+                      ) : blk.layout === "plus" && blk.plus ? (
+                        <CardRail className="sq-rail sq-rail--emails sq-rail--n2" label={blk.heading}>
+                          {[blk.plus.hero, blk.plus.features].map((_, k) => (
+                            <figure key={k} className="email-card">
+                              <div className="email-screen">
+                                <div className="email-bar">
+                                  <span className="email-dots" aria-hidden="true">
+                                    <i />
+                                    <i />
+                                    <i />
+                                  </span>
+                                  <span className="email-subject">{blk.plus!.subject}</span>
+                                </div>
+                                {k === 0 ? (
+                                  <div className="pe pe--hero">
+                                    <span className="pe-logo" aria-hidden="true" />
+                                    <p className="pe-brand">{blk.plus!.hero.brand}</p>
+                                    <h4 className="pe-title">{blk.plus!.hero.title}</h4>
+                                    <span className="bx-plus pe-pill">⚡ Plus</span>
+                                    <img className="pe-img" src={blk.plus!.hero.image} alt="Square Invoices Plus on desktop and mobile" loading="lazy" {...imgDims(blk.plus!.hero.image)} />
+                                    {blk.plus!.hero.body.map((t) => (
+                                      <p key={t.slice(0, 20)} className="pe-text">{rich(t)}</p>
+                                    ))}
+                                    <span className="pe-btn">{blk.plus!.hero.cta}</span>
+                                  </div>
+                                ) : (
+                                  <div className="pe pe--feats">
+                                    <h4 className="pe-h">{blk.plus!.features.title}</h4>
+                                    <p className="pe-text">{rich(blk.plus!.features.intro)}</p>
+                                    {blk.plus!.features.items.map((f) => (
+                                      <div key={f.title} className="pe-feat">
+                                        <h5>
+                                          <span className="bx-plus">⚡ Plus</span> {f.title}
+                                        </h5>
+                                        <p>
+                                          {f.text} <span className="pe-more">Learn more ›</span>
+                                        </p>
+                                      </div>
+                                    ))}
+                                    <p className="pe-note">{blk.plus!.features.note}</p>
+                                  </div>
+                                )}
+                              </div>
+                              <figcaption>{k === 0 ? blk.plus!.hero.caption : blk.plus!.features.caption}</figcaption>
+                            </figure>
+                          ))}
+                        </CardRail>
                       ) : blk.layout === "benefits" && blk.benefits ? (
                         <BenefitExplorer items={blk.benefits} label={blk.heading} />
                       ) : blk.layout === "verticals" && blk.verticals ? (

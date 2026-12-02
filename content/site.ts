@@ -504,7 +504,7 @@ export type Highlight = {
 export type StoryBlock = {
   heading: string;
   text: string;
-  layout: "single" | "cards" | "screens" | "verticals" | "benefits" | "proof" | "emails" | "pricing"; // cards, screens and verticals swipe on phones
+  layout: "single" | "cards" | "screens" | "verticals" | "benefits" | "proof" | "emails" | "pricing" | "plus"; // cards, screens and verticals swipe on phones
   images: { src: string; alt: string; caption: string; subject?: string }[]; // subject: shown in the email header bar ("emails" layout)
   // "verticals": rebuilt Square segment cards. Wrap words in [[ ]] to show them as Square-blue links.
   verticals?: { image: string; title: string; subtitle: string; points: string[] }[];
@@ -519,6 +519,12 @@ export type StoryBlock = {
   };
   // "benefits": Square's benefit menu rebuilt as a tabbed explorer
   benefits?: { title: string; promise: string; image: string; plus?: boolean; features: { title: string; text: string }[] }[];
+  // "plus": the two Invoices Plus launch emails, rebuilt as live text so they stay sharp
+  plus?: {
+    subject: string;
+    hero: { brand: string; title: string; image: string; body: string[]; cta: string; caption: string };
+    features: { title: string; intro: string; items: { title: string; text: string }[]; note: string; caption: string };
+  };
 };
 
 export const brex = {
@@ -916,7 +922,34 @@ export const highlights: Highlight[] = [
       {
         heading: "Launched Square Invoices Plus",
         text: "Scoped a multi-year roadmap with Product to win the services vertical, then launched Invoices Plus: a subscription of advanced features that save growing businesses time.",
-        layout: "emails",
+        layout: "plus",
+        plus: {
+          subject: "Welcome to Square Invoices Plus",
+          hero: {
+            brand: "Square Invoices",
+            title: "Introducing Square Invoices Plus",
+            image: "/images/sq/email-plus-product.png",
+            body: [
+              "Today we launched Square Invoices Plus, a monthly subscription plan of advanced features that will help you save time by streamlining your work.",
+              "We’ve extended your trial so you can enjoy Invoices Plus **free for three more months*** starting today. At the end of your trial, you can enroll in the monthly plan for $20 per month or continue sending unlimited invoices, contracts, and estimates for free.",
+            ],
+            cta: "Continue using Plus",
+            caption: "Launch announcement",
+          },
+          features: {
+            title: "Advanced features that save you time",
+            intro: "Invoices Plus will help you **win more work**, **bill for work**, and provide information to customers **faster**.",
+            items: [
+              { title: "Multi-package estimates", text: "Offer multiple packages of items and services in a single estimate and spend less time on scoping and pricing projects with your customers." },
+              { title: "Auto-convert accepted estimates to invoices", text: "Automate your estimate-to-invoice workflow by instantly converting accepted estimates into invoices to easily request payment from customers." },
+              { title: "Custom invoice templates*", text: "Save and reuse invoice templates so you don’t need to start from scratch each time." },
+              { title: "Milestone-based payment schedules", text: "Schedule multiple payments for any job or project by setting up a payment schedule based on specific milestones or phases of the job — all from one invoice." },
+              { title: "Custom fields", text: "Create and select the placement of custom invoice fields (up to two) to provide additional details to your customers, such as your terms of service, cancellation policy, return policy, or any other personalized message." },
+            ],
+            note: "*Feature only available in your online Square Dashboard at the moment.",
+            caption: "Advanced features that save you time",
+          },
+        },
         images: [
           { src: "/images/sq/email-plus-hero.jpg", alt: "Email: Introducing Square Invoices Plus", caption: "Launch announcement", subject: "Welcome to Square Invoices Plus" },
           { src: "/images/sq/email-plus-features.jpg", alt: "Email section: Advanced features that save you time", caption: "Advanced features that save you time", subject: "Welcome to Square Invoices Plus" },
