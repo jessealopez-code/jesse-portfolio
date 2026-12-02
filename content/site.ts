@@ -526,9 +526,9 @@ export const brex = {
   title: "software platform that took Brex upmarket",
   reposition: {
     heading: "Repositioned Brex from a startup card to a spend platform for midmarket and enterprise",
-    text: "Moved the brand story away from founders and banking and toward finance teams and control, leading with one platform for cards, expenses, reimbursements, travel and bill pay.",
-    before: { image: "/images/brex/brex-before.jpg", label: "Before", alt: "Brex homepage before: Build more, bank less. Finance for founder productivity, everywhere." },
-    after: { image: "/images/brex/brex-after.jpg", label: "After", alt: "Brex homepage after: Control all your spend in one unified platform." },
+    text: "Rewrote the homepage hero to move the brand story away from founders and banking and toward finance teams and control, leading with one platform for cards, expenses, reimbursements, travel and bill pay.",
+    before: { image: "/images/brex/brex-before.jpg", label: "Before", alt: "Brex homepage hero before: Build more, bank less. Finance for founder productivity, everywhere." },
+    after: { image: "/images/brex/brex-after.jpg", label: "After", alt: "Brex homepage hero after: Control all your spend in one unified platform." },
     propsHeading: "Landed the three value props that made Brex a leader in the space",
     props: [
       { title: "An experience so easy, employees actually comply.", text: "When it’s easy to comply, employees do it. Brex makes it almost effortless with unrivaled automation and Brex Assistant, an AI agent that performs expense tasks and answers employee questions — so your finance team won’t have to.", image: "/images/brex/brex-vp-comply.jpg" },
