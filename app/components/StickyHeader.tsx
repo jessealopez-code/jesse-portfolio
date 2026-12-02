@@ -17,7 +17,7 @@ export default function StickyHeader({ children }: { children: ReactNode }) {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     // Highlight the menu link for the section currently in view
-    const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]'));
+    const links = Array.from(el.querySelectorAll<HTMLAnchorElement>('.nav-links > a[href^="#"], .nav-dd > a'));
     const sections = links
       .map((a) => document.getElementById(a.getAttribute("href")!.slice(1)))
       .filter((s): s is HTMLElement => !!s);

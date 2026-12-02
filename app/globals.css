@@ -3902,3 +3902,46 @@ img {
 }
 .brx-play:hover .brx-play-btn { transform: scale(1.08); }
 button.brx-card-cta { align-self: flex-start; background: none; border: 0; padding: 6px 0 0; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700; color: var(--accent); }
+
+/* ── Desktop nav: Deep dives dropdown ── */
+.nav-dd { position: relative; display: flex; align-items: center; }
+.nav-dd > a { display: inline-flex; align-items: center; gap: 5px; }
+.nav-dd-caret { width: 12px; height: 12px; transition: transform 0.2s ease; }
+.nav-dd:hover .nav-dd-caret, .nav-dd:focus-within .nav-dd-caret { transform: rotate(180deg); }
+.nav-dd-menu {
+  position: absolute; top: 100%; left: 50%; z-index: 60;
+  width: 300px; margin-top: 12px; padding: 8px;
+  background: rgba(22, 22, 24, 0.97); border: 1px solid rgba(243, 238, 230, 0.12); border-radius: 14px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  display: flex; flex-direction: column; gap: 2px;
+  opacity: 0; visibility: hidden; transform: translate(-50%, -6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+}
+.nav-dd-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.nav-dd:hover .nav-dd-menu, .nav-dd:focus-within .nav-dd-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nav-links .nav-dd-item { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; }
+.nav-links .nav-dd-item:hover, .nav-links .nav-dd-item:focus-visible { background: rgba(142, 197, 255, 0.1); }
+.nav-dd-item strong { font-size: 15px; font-weight: 700; color: #f3eee6; }
+.nav-dd-item span { font-size: 13px; color: rgba(243, 238, 230, 0.6); line-height: 1.35; }
+.nav-dd-item:hover strong { color: #8ec5ff; }
+
+/* ── Phone menu: Deep dives sub-links ── */
+.mmenu-group { display: flex; flex-direction: column; }
+.mmenu-sub { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 10px; }
+@media (max-width: 767px) {
+  .mmenu { overflow-y: auto; }
+  .mmenu-links .mmenu-sub a {
+    font-family: var(--font-body), system-ui, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0;
+    padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(243, 238, 230, 0.18); color: var(--text);
+  }
+}
+
+/* ── Work: link to each company's deep dive ── */
+.chapter-deep { font-size: 15px; margin-top: 4px; }
+
+/* ── Brex before/after on phones: show the whole header, uncropped ── */
+@media (max-width: 767px) {
+  .brx .ba { aspect-ratio: 2000 / 983; }
+  .brx .ba-img { object-position: center; }
+}

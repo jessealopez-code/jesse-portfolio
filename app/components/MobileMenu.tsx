@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-type Item = { href: string; label: string; accent?: boolean };
+type Item = { href: string; label: string; accent?: boolean; children?: { href: string; label: string }[] };
 
 /**
  * Phones only: a "Menu" button that opens a full-screen menu with large links.
@@ -56,15 +56,25 @@ export default function MobileMenu({ items }: { items: Item[] }) {
         </div>
         <nav className="mmenu-links" aria-label="Main">
           {items.map((it, i) => (
-            <a
-              key={it.href}
-              href={it.href}
-              className={it.accent ? "accent" : undefined}
-              style={{ animationDelay: `${0.05 + i * 0.05}s` }}
-              onClick={() => setOpen(false)}
-            >
-              {it.label}
-            </a>
+            <div key={it.href} className="mmenu-group">
+              <a
+                href={it.href}
+                className={it.accent ? "accent" : undefined}
+                style={{ animationDelay: `${0.05 + i * 0.05}s` }}
+                onClick={() => setOpen(false)}
+              >
+                {it.label}
+              </a>
+              {it.children ? (
+                <div className="mmenu-sub" style={{ animationDelay: `${0.1 + i * 0.05}s` }}>
+                  {it.children.map((c) => (
+                    <a key={c.href} href={c.href} onClick={() => setOpen(false)}>
+                      {c.label}
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           ))}
         </nav>
       </div>

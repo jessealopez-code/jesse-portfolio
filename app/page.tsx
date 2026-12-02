@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { bio, brex, chapters, highlights, links, principles, services, site, vori } from "@/content/site";
+import { bio, brex, chapters, highlights, links, principles, services, site, vori, type Highlight } from "@/content/site";
 import LogoMarquee from "./components/LogoMarquee";
 import Placeholder from "./components/Placeholder";
 import WebsiteStack from "./components/WebsiteStack";
@@ -43,156 +43,16 @@ function SocialLinks({ className }: { className?: string }) {
   );
 }
 
-export default function Home() {
-  return (
-    <>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
+const deepDives = [
+  { id: "deep-square-invoices", company: "Square", label: "2× revenue for Square Invoices" },
+  { id: "deep-brex", company: "Brex", label: "0→1 software platform that took Brex upmarket" },
+  { id: "deep-dandy", company: "Dandy", label: "3× acquisition through full-funnel marketing" },
+  { id: "deep-vori", company: "Vori", label: "1 marketer scaling a full-funnel engine" },
+];
 
-      <StickyHeader>
-        <a href="#top" className="nav-logo">
-          JL.
-        </a>
-        <nav className="nav-links" aria-label="Main">
-          <a href="#about">Bio</a>
-          <a href="#work">Work</a>
-          <a href="#deep">Deep dives</a>
-          <a href="#services">Services</a>
-          <a href="#words">Leadership</a>
-          <a href="#contact" className="accent-link">
-            Say hello →
-          </a>
-        </nav>
-        <MobileMenu
-          items={[
-            { href: "#about", label: "Bio" },
-            { href: "#work", label: "Work" },
-            { href: "#deep", label: "Deep dives" },
-            { href: "#services", label: "Services" },
-            { href: "#words", label: "Leadership" },
-            { href: "#contact", label: "Say hello →", accent: true },
-          ]}
-        />
-      </StickyHeader>
+const deepFor: Record<string, string> = Object.fromEntries(deepDives.map((d) => [d.company, d.id]));
 
-      <main id="main">
-        {/* Hero */}
-        <section id="top" className="container hero">
-          <div className="hero-glow" aria-hidden="true">
-            <span className="glow glow--1" />
-            <span className="glow glow--2" />
-            <span className="glow glow--3" />
-          </div>
-          <div className="hero-text">
-            <h1 className="muted hero-kicker">{site.h1}</h1>
-            <TypeTitle
-              className="hero-title"
-              lines={[{ text: "Marketer." }, { text: "Strategist." }, { text: "Storyteller.", accent: true }]}
-            />
-            <p className="hero-intro">{site.heroIntro}</p>
-          </div>
-          <div className="hero-photo">
-            <img src="/images/hero.jpg" alt={`${site.name} seated on a wooden block, smiling`} />
-          </div>
-        </section>
-
-        <LogoMarquee />
-
-        {/* About */}
-        <section id="about" className="container about">
-          <div className="about-head">
-            <img className="headshot" src="/images/headshot.jpg" alt={`Portrait of ${site.name}`} />
-            <div>
-              <p className="eyebrow sec-eyebrow about-eyebrow">Bio</p>
-              <h2 className="h2">{bio.heading}</h2>
-            </div>
-          </div>
-          <div className="about-body">
-            {bio.paragraphs.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
-          </div>
-        </section>
-
-        {/* Principles */}
-        <section className="principles">
-          <div className="container">
-            <p className="eyebrow sec-eyebrow">Marketing philosophy</p>
-            <h2 className="principles-title">The best marketing is clear, compelling, and memorable.</h2>
-            <div className="principles-grid" data-reveal>
-              {principles.map((p, i) => (
-                <div key={p.title} className="principle">
-                  <div className="principle-top">
-                    <svg
-                      className="principle-icon"
-                      viewBox="0 0 256 256"
-                      fill="currentColor"
-                      aria-hidden="true"
-                      dangerouslySetInnerHTML={{ __html: icons[p.icon] ?? "" }}
-                    />
-                    <span className="principle-num">{pad(i + 1)}</span>
-                  </div>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Work by company */}
-        <section id="work" className="container work">
-          <div className="work-head">
-            <p className="eyebrow sec-eyebrow">Work</p>
-            <h2 className="work-title">
-              Led impactful work
-              <br />
-              across <span className="accent">tech.</span>
-            </h2>
-          </div>
-          {chapters.map((c, ci) => (
-            <div key={c.company} className="chapter" id={companyId(c.company)} data-company={c.company}>
-              <div className="chapter-head">
-                <span className="eyebrow">{c.category}</span>
-                <h3 className="chapter-company">{c.company}</h3>
-                <p className="chapter-headline">{c.headline}</p>
-                <p className="muted small">{c.note}</p>
-              </div>
-              <CardRail className="chapter-cards" label={`${c.company} projects`}>
-                {c.projects.map((p) => (
-                  <article key={p.title} className="card">
-                    {p.art === "chip" ? <ChipArt /> : <Placeholder src={p.image} alt={p.title} label={c.company} />}
-                    <div className="card-body">
-                      <h4>{p.title}</h4>
-                      <p>{p.text}</p>
-                      {youtubeId(p.href) && p.href !== "#" ? (
-                        <VideoLink url={p.href} className="card-link">
-                          ▶ {p.linkLabel}
-                        </VideoLink>
-                      ) : (
-                        <SmartLink href={p.href} className="card-link">
-                          {p.linkLabel} →
-                        </SmartLink>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </CardRail>
-            </div>
-          ))}
-        </section>
-
-        {/* Highlights */}
-        <div className="deep" id="deep">
-          <div className="container deep-open">
-            <p className="eyebrow">Deep dives</p>
-            <h2>Go deeper.</h2>
-            <p className="deep-sub">Selected stories that show how I approach positioning, go-to-market, and storytelling.</p>
-            <div className="deep-rule" />
-          </div>
-          <section className="container highlights">
-            {highlights.map((h) => (
+const renderHighlight = (h: Highlight) => (
               <div key={h.title} className="highlight" id={`deep-${companyId(h.company).slice(3)}`}>
                 <div className="highlight-head">
                   <span className="highlight-stat">{h.stat}</span>
@@ -396,7 +256,178 @@ export default function Home() {
                 ) : null}
                 </Collapsible>
               </div>
+);
+
+export default function Home() {
+  return (
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+
+      <StickyHeader>
+        <a href="#top" className="nav-logo">
+          JL.
+        </a>
+        <nav className="nav-links" aria-label="Main">
+          <a href="#about">Bio</a>
+          <a href="#work">Work</a>
+          <div className="nav-dd">
+            <a href="#deep" aria-haspopup="true">
+              Deep dives
+              <svg className="nav-dd-caret" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+            <div className="nav-dd-menu">
+              {deepDives.map((d) => (
+                <a key={d.id} href={`#${d.id}`} className="nav-dd-item">
+                  <strong>{d.company}</strong>
+                  <span>{d.label}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <a href="#services">Services</a>
+          <a href="#words">Leadership</a>
+          <a href="#contact" className="accent-link">
+            Say hello →
+          </a>
+        </nav>
+        <MobileMenu
+          items={[
+            { href: "#about", label: "Bio" },
+            { href: "#work", label: "Work" },
+            { href: "#deep", label: "Deep dives", children: deepDives.map((d) => ({ href: `#${d.id}`, label: d.company })) },
+            { href: "#services", label: "Services" },
+            { href: "#words", label: "Leadership" },
+            { href: "#contact", label: "Say hello →", accent: true },
+          ]}
+        />
+      </StickyHeader>
+
+      <main id="main">
+        {/* Hero */}
+        <section id="top" className="container hero">
+          <div className="hero-glow" aria-hidden="true">
+            <span className="glow glow--1" />
+            <span className="glow glow--2" />
+            <span className="glow glow--3" />
+          </div>
+          <div className="hero-text">
+            <h1 className="muted hero-kicker">{site.h1}</h1>
+            <TypeTitle
+              className="hero-title"
+              lines={[{ text: "Marketer." }, { text: "Strategist." }, { text: "Storyteller.", accent: true }]}
+            />
+            <p className="hero-intro">{site.heroIntro}</p>
+          </div>
+          <div className="hero-photo">
+            <img src="/images/hero.jpg" alt={`${site.name} seated on a wooden block, smiling`} />
+          </div>
+        </section>
+
+        <LogoMarquee />
+
+        {/* About */}
+        <section id="about" className="container about">
+          <div className="about-head">
+            <img className="headshot" src="/images/headshot.jpg" alt={`Portrait of ${site.name}`} />
+            <div>
+              <p className="eyebrow sec-eyebrow about-eyebrow">Bio</p>
+              <h2 className="h2">{bio.heading}</h2>
+            </div>
+          </div>
+          <div className="about-body">
+            {bio.paragraphs.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
             ))}
+          </div>
+        </section>
+
+        {/* Principles */}
+        <section className="principles">
+          <div className="container">
+            <p className="eyebrow sec-eyebrow">Marketing philosophy</p>
+            <h2 className="principles-title">The best marketing is clear, compelling, and memorable.</h2>
+            <div className="principles-grid" data-reveal>
+              {principles.map((p, i) => (
+                <div key={p.title} className="principle">
+                  <div className="principle-top">
+                    <svg
+                      className="principle-icon"
+                      viewBox="0 0 256 256"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      dangerouslySetInnerHTML={{ __html: icons[p.icon] ?? "" }}
+                    />
+                    <span className="principle-num">{pad(i + 1)}</span>
+                  </div>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Work by company */}
+        <section id="work" className="container work">
+          <div className="work-head">
+            <p className="eyebrow sec-eyebrow">Work</p>
+            <h2 className="work-title">
+              Led impactful work
+              <br />
+              across <span className="accent">tech.</span>
+            </h2>
+          </div>
+          {chapters.map((c, ci) => (
+            <div key={c.company} className="chapter" id={companyId(c.company)} data-company={c.company}>
+              <div className="chapter-head">
+                <span className="eyebrow">{c.category}</span>
+                <h3 className="chapter-company">{c.company}</h3>
+                <p className="chapter-headline">{c.headline}</p>
+                <p className="muted small">{c.note}</p>
+                {deepFor[c.company] ? (
+                  <a href={`#${deepFor[c.company]}`} className="highlight-link chapter-deep">
+                    Read the deep dive →
+                  </a>
+                ) : null}
+              </div>
+              <CardRail className="chapter-cards" label={`${c.company} projects`}>
+                {c.projects.map((p) => (
+                  <article key={p.title} className="card">
+                    {p.art === "chip" ? <ChipArt /> : <Placeholder src={p.image} alt={p.title} label={c.company} />}
+                    <div className="card-body">
+                      <h4>{p.title}</h4>
+                      <p>{p.text}</p>
+                      {youtubeId(p.href) && p.href !== "#" ? (
+                        <VideoLink url={p.href} className="card-link">
+                          ▶ {p.linkLabel}
+                        </VideoLink>
+                      ) : (
+                        <SmartLink href={p.href} className="card-link">
+                          {p.linkLabel} →
+                        </SmartLink>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </CardRail>
+            </div>
+          ))}
+        </section>
+
+        {/* Highlights */}
+        <div className="deep" id="deep">
+          <div className="container deep-open">
+            <p className="eyebrow">Deep dives</p>
+            <h2>Go deeper.</h2>
+            <p className="deep-sub">Selected stories that show how I approach positioning, go-to-market, and storytelling.</p>
+            <div className="deep-rule" />
+          </div>
+          <section className="container highlights">
+            {highlights.slice(0, 1).map(renderHighlight)}
           </section>
 
           {/* Brex deep dive */}
@@ -656,6 +687,11 @@ export default function Home() {
             </div>
             </Collapsible>
           </section>
+
+          <section className="container highlights highlights--after">
+            {highlights.slice(1).map(renderHighlight)}
+          </section>
+
 
           {/* Vori spotlight */}
           <section className="container vori" id="deep-vori" aria-labelledby="vori-title">
