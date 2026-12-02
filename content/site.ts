@@ -680,7 +680,7 @@ export const highlights: Highlight[] = [
       href: "https://web.archive.org/web/diff/20190830034015/20211101082459/https:/squareup.com/us/en/invoices",
     },
     screens: {
-      heading: "Repositioned Square Invoices for service businesses",
+      heading: "Repositioned Square Invoices app for service businesses",
       text: "Refreshed the imagery, messaging, and creative across the App Store to speak to service professionals, from contractors to designers, with real people on the job and benefit-led headlines for invoices, estimates, payments, and reporting.",
       images: [
         { src: "/images/square-app-1.jpg", alt: "Square Invoices: the invoice maker for small and large businesses" },
