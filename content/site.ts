@@ -618,7 +618,7 @@ export const brex = {
   },
   cases: {
     heading: "Built credibility with finance teams through case studies",
-    text: "Showed how DoorDash, Superhuman, Scale AI and Avenue One gained visibility and control over spend with Brex.",
+    text: "Built a library of customer stories, from global enterprises like DoorDash to fast-growing companies like Scale AI, showing how finance teams gained visibility and control over spend with Brex.",
     items: [
       { image: "/images/brex/brex-case-1.jpg", company: "DoorDash", date: "March 2023", title: "DoorDash enables global spending with built-in controls and improves visibility", text: "DoorDash enables global spending with built-in controls and improves visibility with Brex Empower.", href: "https://www.brex.com/resources/customer/doordash" },
       { image: "/images/brex/brex-case-2.jpg", company: "Superhuman", date: "March 2023", title: "Superhuman gains visibility and control with Brex’s total spend platform", text: "Superhuman is saving 4 hours per month on expense reporting and keeping teams on budget by switching to Brex for all-in-one expense management.", href: "https://www.brex.com/journal/how-superhuman-gained-real-time-control-over-spend" },
