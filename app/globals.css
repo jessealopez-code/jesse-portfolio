@@ -3967,3 +3967,36 @@ button.brx-card-cta { align-self: flex-start; background: none; border: 0; paddi
   .pe { padding: 22px 20px 26px; }
   .pe-img { width: calc(100% + 40px); margin: 4px -20px; }
 }
+
+/* ── Deep dive recap: Challenge / What I did / Result ── */
+.dsum {
+  display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 0;
+  margin: 8px 0 0; border: 1px solid #e4dccf; border-radius: 18px; background: #fff; overflow: hidden;
+}
+.dsum > div { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 8px; }
+.dsum > div + div { border-left: 1px solid #ece6db; }
+.dsum dt { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.dsum dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--text-soft); }
+.dsum .dsum-result { background: rgba(37, 99, 217, 0.06); }
+.dsum .dsum-result dt { color: var(--accent); }
+.dsum .dsum-result dd { color: #121212; font-weight: 600; }
+.highlight > .dsum { margin-top: 28px; margin-bottom: 8px; }
+@media (max-width: 900px) {
+  .dsum { grid-template-columns: 1fr; }
+  .dsum > div + div { border-left: 0; border-top: 1px solid #ece6db; }
+  .dsum > div { padding: 18px 20px; }
+}
+
+/* ── Hero: LinkedIn, Sharebird and email ── */
+.hero-social { display: flex; gap: 12px; margin-top: 28px; }
+.hero-social a {
+  width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 12px; color: var(--text); background: rgba(243, 238, 230, 0.06);
+  border: 1px solid rgba(243, 238, 230, 0.16);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.hero-social a:hover { transform: translateY(-2px); border-color: rgba(142, 197, 255, 0.55); background: rgba(142, 197, 255, 0.1); color: #8ec5ff; }
+.hero-social svg { width: 24px; height: 24px; }
+.hero-social .hs-li { width: 26px; height: 26px; }
+@media (min-width: 768px) { .vori > .dsum { margin-top: -52px; } }
+@media (max-width: 767px) { .vori > .dsum { margin-top: -28px; } }

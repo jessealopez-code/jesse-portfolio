@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { bio, brex, chapters, highlights, links, principles, services, site, vori, type Highlight } from "@/content/site";
+import { bio, brex, chapters, highlights, links, principles, services, site, vori, type Highlight, type Summary } from "@/content/site";
 import LogoMarquee from "./components/LogoMarquee";
 import Placeholder from "./components/Placeholder";
 import WebsiteStack from "./components/WebsiteStack";
@@ -52,6 +52,25 @@ const deepDives = [
 
 const deepFor: Record<string, string> = Object.fromEntries(deepDives.map((d) => [d.company, d.id]));
 
+/** Challenge / What I did / Result recap under each deep dive's title. */
+const DeepSummary = ({ s }: { s?: Summary }) =>
+  s ? (
+    <dl className="dsum" data-reveal>
+      <div>
+        <dt>Challenge</dt>
+        <dd>{s.challenge}</dd>
+      </div>
+      <div>
+        <dt>What I did</dt>
+        <dd>{s.did}</dd>
+      </div>
+      <div className="dsum-result">
+        <dt>Result</dt>
+        <dd>{s.result}</dd>
+      </div>
+    </dl>
+  ) : null;
+
 /** Turns **bold** markers in short copy into <strong>. */
 const rich = (t: string) => t.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
 
@@ -61,6 +80,7 @@ const renderHighlight = (h: Highlight) => (
                   <span className="highlight-stat">{h.stat}</span>
                   <h2 className="highlight-title">{h.title}</h2>
                 </div>
+                <DeepSummary s={h.summary} />
                 {h.headline ? (
                   <h3 className="vori-subhead highlight-headline">
                     <span className="vori-num">01</span>
@@ -371,6 +391,23 @@ export default function Home() {
               lines={[{ text: "Marketer." }, { text: "Strategist." }, { text: "Storyteller.", accent: true }]}
             />
             <p className="hero-intro">{site.heroIntro}</p>
+            <div className="hero-social">
+              <a href={links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Jesse Lopez on LinkedIn" title="LinkedIn">
+                <svg className="hs-li" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="24" height="24" rx="4" fill="#0A66C2" />
+                  <path
+                    fill="#fff"
+                    d="M5.3 9.2h2.9V19H5.3zM6.75 4.8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM10.1 9.2h2.8v1.35h.04c.39-.74 1.34-1.52 2.76-1.52 2.95 0 3.5 1.94 3.5 4.47V19h-2.9v-4.85c0-1.16-.02-2.65-1.61-2.65-1.62 0-1.86 1.26-1.86 2.56V19h-2.9z"
+                  />
+                </svg>
+              </a>
+              <a href={links.sharebird} target="_blank" rel="noopener noreferrer" aria-label="Jesse Lopez on Sharebird" title="Sharebird">
+                <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icons["bird"] }} />
+              </a>
+              <a href="#contact" aria-label="Email Jesse: go to the contact form" title="Email">
+                <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icons["envelope-simple"] }} />
+              </a>
+            </div>
           </div>
           <div className="hero-photo">
             <img src="/images/hero.jpg" alt={`${site.name} seated on a wooden block, smiling`} />
@@ -490,6 +527,7 @@ export default function Home() {
                 </h2>
               </div>
             </div>
+            <DeepSummary s={brex.summary} />
 
             <div className="vori-block">
               <h3 className="vori-subhead">
@@ -754,6 +792,7 @@ export default function Home() {
                 {vori.subtitle ? <p className="muted">{vori.subtitle}</p> : null}
               </div>
             </div>
+            <DeepSummary s={vori.summary} />
 
             <div className="vori-block">
               <h3 className="vori-subhead">

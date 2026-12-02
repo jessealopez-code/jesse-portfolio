@@ -285,6 +285,11 @@ chapters.push({
 export const vori = {
   stat: "1",
   title: "marketer scaling Vori's full-funnel engine",
+  summary: {
+    challenge: "Build a full marketing engine for a grocery operating system, as a team of one.",
+    did: "Rebuilt vori.com, ran Meta campaigns with Pearmill, placed stories in trade press, relaunched the blog, launched Chip and drove adoption with email, using AI workflows to ship at scale.",
+    result: "Every stage of the funnel covered by one marketer, including a page for all 35 of 2026’s releases built mostly in one Claude project.",
+  },
   subtitle: "",
   chip: {
     heading: "Launched Chip, the first-ever grocery virtual employee",
@@ -499,7 +504,11 @@ export type Highlight = {
     heading: string;
     items: { title: string; text: string; image: string; href: string; linkLabel: string }[];
   };
+  summary?: Summary;
 };
+
+/** Three-line recap at the top of each deep dive, for readers who skim. */
+export type Summary = { challenge: string; did: string; result: string };
 
 export type StoryBlock = {
   heading: string;
@@ -530,6 +539,11 @@ export type StoryBlock = {
 export const brex = {
   stat: "0→1",
   title: "software platform that took Brex upmarket",
+  summary: {
+    challenge: "Known as a corporate card for startups, Brex needed to win midmarket and enterprise finance teams with a paid software platform.",
+    did: "Repositioned brex.com around spend management, launched Budgets and Brex AI, built demand with ebooks, webinars and case studies, and introduced the first SaaS pricing page.",
+    result: "A full-funnel story for Brex’s new software business, from the homepage hero to pricing, built for CFOs and controllers.",
+  },
   reposition: {
     heading: "Repositioned Brex from a startup card to a spend platform for midmarket and enterprise",
     text: "Repositioned brex.com from banking for founders to spend management for finance teams at midmarket and enterprise companies, leading with one platform for cards, expenses, reimbursements, travel and bill pay.",
@@ -648,6 +662,11 @@ export const highlights: Highlight[] = [
     company: "Square Invoices",
     stat: "2×",
     title: "revenue for Square Invoices",
+    summary: {
+      challenge: "A free invoicing tool in a crowded market, talking about features to everyone instead of the service businesses that needed it most.",
+      did: "Repositioned it for service businesses, rebuilt the website and segment messaging, moved to freemium and launched Invoices Plus, then drove adoption with lifecycle email and sales enablement.",
+      result: "2× revenue, website conversion doubled, and the top category keyword went from #15 to #1.",
+    },
     headline: "Revamped the website to capture demand in a crowded market",
     before: { image: "/images/square-2019.jpg", label: "2019", alt: "Square Invoices page in 2019" },
     after: { image: "/images/square-2021.jpg", label: "2021", alt: "Square Invoices page in 2021" },
@@ -981,6 +1000,11 @@ export const highlights: Highlight[] = [
     company: "Dandy",
     stat: "3×",
     title: "Dandy acquisition through full-funnel marketing",
+    summary: {
+      challenge: "Stand out in a fragmented dental lab market where dentists saw labs as interchangeable.",
+      did: "Repositioned Dandy around a dentist-centric workflow, launched its first pricing page, amplified clinical customer stories and laid the groundwork for multi-location practices.",
+      result: "3× acquisition through full-funnel marketing.",
+    },
     before: { image: "/images/dandy-q1-24.jpg", label: "Q1’24", alt: "Dandy homepage in Q1 2024" },
     after: { image: "/images/dandy-q2-24.jpg", label: "Q2’24", alt: "Dandy homepage in Q2 2024" },
     headline:
