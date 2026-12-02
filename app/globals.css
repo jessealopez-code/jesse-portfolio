@@ -3891,3 +3891,14 @@ img {
 .brx-card-img--ebook img { aspect-ratio: 592 / 328; object-fit: cover; }
 .brx-card-cta { margin-top: auto; padding-top: 6px; font-size: 15px; }
 .brx-card .card-body { flex: 1; }
+.brx-play { position: relative; display: block; width: 100%; padding: 0; border: 0; border-bottom: 1px solid #ece6db; cursor: pointer; font: inherit; }
+.brx-play img { transition: transform 0.3s ease; }
+.brx-play:hover img { transform: scale(1.03); }
+.brx-play { overflow: hidden; }
+.brx-play-btn {
+  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 15px; padding-left: 3px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); transition: transform 0.2s ease;
+}
+.brx-play:hover .brx-play-btn { transform: scale(1.08); }
+button.brx-card-cta { align-self: flex-start; background: none; border: 0; padding: 6px 0 0; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700; color: var(--accent); }

@@ -3,7 +3,7 @@ import { bio, brex, chapters, highlights, links, principles, services, site, vor
 import LogoMarquee from "./components/LogoMarquee";
 import Placeholder from "./components/Placeholder";
 import WebsiteStack from "./components/WebsiteStack";
-import { VideoGrid, VideoLink } from "./components/VideoModal";
+import { VideoGrid, VideoLink, WebinarCards } from "./components/VideoModal";
 import { youtubeId } from "@/lib/youtube";
 import QuoteSlider from "./components/QuoteSlider";
 import SmartLink from "./components/SmartLink";
@@ -593,23 +593,7 @@ export default function Home() {
                 {brex.webinars.heading}
               </h3>
               <p className="launch-text screens-text">{brex.webinars.text}</p>
-              <CardRail className="vori-grid-3" label="Brex webinars">
-                {brex.webinars.items.map((w) => (
-                  <article key={w.title} className="card brx-card">
-                    <div className="brx-card-img brx-card-img--web">
-                      <img src={w.image} alt="" loading="lazy" {...imgDims(w.image)} />
-                    </div>
-                    <div className="card-body">
-                      <span className="brx-meta">
-                        <span className="ad-tag">Webinar</span>
-                        {w.date ? <span>{w.date}</span> : null}
-                      </span>
-                      <h4>{w.title}</h4>
-                      <p>{w.text}</p>
-                    </div>
-                  </article>
-                ))}
-              </CardRail>
+              <WebinarCards items={brex.webinars.items.map((w) => ({ ...w, tag: "Webinar" }))} label="Brex webinar" />
             </div>
 
             <div className="vori-block">

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { youtubeId } from "@/lib/youtube";
+import { imgDims } from "@/lib/dims";
+import CardRail from "./CardRail";
 
 function Modal({ id, title, onClose }: { id: string; title: string; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -91,6 +93,42 @@ export function VideoLink({ url, className, children }: { url: string; className
         {children}
       </button>
       {open ? <Modal id={id} title="Video" onClose={() => setOpen(false)} /> : null}
+    </>
+  );
+}
+
+/** Webinar-style cards: the thumbnail and the "Watch now" link both open the recording in the pop-up. */
+export type WebinarItem = { id: string; image: string; tag: string; date?: string; title: string; text: string };
+
+export function WebinarCards({ items, label }: { items: WebinarItem[]; label: string }) {
+  const [open, setOpen] = useState<WebinarItem | null>(null);
+  return (
+    <>
+      <CardRail className="vori-grid-3" label={label}>
+        {items.map((w) => (
+          <article key={w.id} className="card brx-card">
+            <button type="button" className="brx-card-img brx-card-img--web brx-play" onClick={() => setOpen(w)} aria-label={`Play webinar: ${w.title}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={w.image} alt="" loading="lazy" {...imgDims(w.image)} />
+              <span className="brx-play-btn" aria-hidden="true">
+                ▶
+              </span>
+            </button>
+            <div className="card-body">
+              <span className="brx-meta">
+                <span className="ad-tag">{w.tag}</span>
+                {w.date ? <span>{w.date}</span> : null}
+              </span>
+              <h4>{w.title}</h4>
+              <p>{w.text}</p>
+              <button type="button" className="link-button highlight-link brx-card-cta" onClick={() => setOpen(w)}>
+                Watch now →
+              </button>
+            </div>
+          </article>
+        ))}
+      </CardRail>
+      {open ? <Modal id={open.id} title={`${label}: ${open.title}`} onClose={() => setOpen(null)} /> : null}
     </>
   );
 }

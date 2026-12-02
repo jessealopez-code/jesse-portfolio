@@ -601,9 +601,9 @@ export const brex = {
     heading: "Drove pipeline with CFO and controller webinars",
     text: "Built a webinar program that paired Brex leaders with finance leaders from Graphite, Superhuman, Avenue One and others, on the topics controllers care most about: control, automation and compliance.",
     items: [
-      { image: "/images/brex/brex-web-1.jpg", title: "How leading companies control their spend", text: "Operations and accounting leaders from Graphite, Triage Staffing and Inter Miami CF on bringing every type of spend under one roof." },
-      { image: "/images/brex/brex-web-2.jpg", date: "May 2023", title: "How leading companies gain control over their spend", text: "Three Brex customers join Brex’s CPO to discuss how the Empower platform lets them see their spend in a new way." },
-      { image: "/images/brex/brex-web-3.jpg", date: "March 2023", title: "Using technology to make life easier for controllers", text: "Two accounting leaders explain how they lighten their load through people, processes and systems." },
+      { id: "95GCOGRmbR8", image: "/images/brex/brex-web-1.jpg", title: "How leading companies control their spend", text: "Operations and accounting leaders from Graphite, Triage Staffing and Inter Miami CF on bringing every type of spend under one roof." },
+      { id: "46bkx9eBJ3w", image: "/images/brex/brex-web-2.jpg", date: "May 2023", title: "How leading companies gain control over their spend", text: "Three Brex customers join Brex’s CPO to discuss how the Empower platform lets them see their spend in a new way." },
+      { id: "NZ6opXPYAoc", image: "/images/brex/brex-web-3.jpg", date: "March 2023", title: "Using technology to make life easier for controllers", text: "Two accounting leaders explain how they lighten their load through people, processes and systems." },
     ],
   },
   accounting: {
