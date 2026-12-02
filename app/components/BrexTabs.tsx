@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { imgDims } from "@/lib/dims";
 import { icons } from "@/lib/icons";
 
-export type BrexTab = { title: string; icon?: string; text?: string; image: string; alt?: string };
+export type BrexTab = { title: string; icon?: string; text?: string; image: string; phoneImage?: string; alt?: string };
 
 /**
  * "rows": icon + title tabs on the left, the chosen use case (copy + visual) on the right — Brex's own row layout.
@@ -74,7 +74,14 @@ export default function BrexTabs({ items, label, variant }: { items: BrexTab[]; 
               </div>
             ) : null}
             <div className="btabs-media">
-              <img src={t.image} alt={t.alt ?? t.title} loading="lazy" data-zoom {...imgDims(t.image)} />
+              {t.phoneImage ? (
+                <picture>
+                  <source media="(max-width: 767px)" srcSet={t.phoneImage} {...imgDims(t.phoneImage)} />
+                  <img src={t.image} alt={t.alt ?? t.title} loading="lazy" {...imgDims(t.image)} />
+                </picture>
+              ) : (
+                <img src={t.image} alt={t.alt ?? t.title} loading="lazy" data-zoom {...imgDims(t.image)} />
+              )}
             </div>
           </div>
         ))}

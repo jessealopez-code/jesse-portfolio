@@ -3882,3 +3882,4 @@ img {
 .brx-arch { background: #121317; }
 .btabs--shots .btabs-media { background: #111; }
 .brx-acct-video .vcap { text-align: center; align-items: center; }
+.btabs-media picture { display: contents; }
