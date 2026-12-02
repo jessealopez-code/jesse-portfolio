@@ -542,7 +542,7 @@ export const brex = {
   summary: {
     challenge: "Known as a corporate card for startups, Brex needed to win midmarket and enterprise finance teams with a paid software platform.",
     did: "Repositioned brex.com around spend management, launched Budgets and Brex AI, built demand with ebooks, webinars and case studies, and introduced the first SaaS pricing page.",
-    result: "Within a year of launching its spend platform, Brex signed enterprise customers like Coinbase, DoorDash, Indeed and SeatGeek, with over 50% of contracts including users outside the US.",
+    result: "Within a year of the spend platform’s launch, Brex signed enterprise customers like Coinbase, DoorDash, Indeed and SeatGeek, with over 50% of contracts including users outside the US.",
   },
   reposition: {
     heading: "Repositioned Brex from a startup card to a spend platform for midmarket and enterprise",
