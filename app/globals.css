@@ -3888,3 +3888,6 @@ img {
   .btabs-desk { display: none !important; }
   .btabs--shots .btabs-media .btabs-cards > img { display: block; flex: 0 0 84%; width: 84%; max-width: none; max-height: none; height: auto; border-radius: 16px; border: 1px solid #2c2c30; }
 }
+.brx-card-img--ebook img { aspect-ratio: 592 / 328; object-fit: cover; }
+.brx-card-cta { margin-top: auto; padding-top: 6px; font-size: 15px; }
+.brx-card .card-body { flex: 1; }

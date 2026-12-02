@@ -562,6 +562,34 @@ export default function Home() {
             <div className="vori-block">
               <h3 className="vori-subhead">
                 <span className="vori-num">04</span>
+                {brex.ebooks.heading}
+              </h3>
+              <p className="launch-text screens-text">{brex.ebooks.text}</p>
+              <CardRail className="vori-grid-3" label="Brex ebooks">
+                {brex.ebooks.items.map((e) => (
+                  <article key={e.title} className="card brx-card">
+                    <div className="brx-card-img brx-card-img--ebook">
+                      <img src={e.image} alt="" loading="lazy" {...imgDims(e.image)} />
+                    </div>
+                    <div className="card-body">
+                      <span className="brx-meta">
+                        <span className="ad-tag">Ebook</span>
+                        <span>{e.date}</span>
+                      </span>
+                      <h4>{e.title}</h4>
+                      <p>{e.text}</p>
+                      <SmartLink href={e.href} className="highlight-link brx-card-cta">
+                        Read the ebook →
+                      </SmartLink>
+                    </div>
+                  </article>
+                ))}
+              </CardRail>
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">05</span>
                 {brex.webinars.heading}
               </h3>
               <p className="launch-text screens-text">{brex.webinars.text}</p>
@@ -586,7 +614,7 @@ export default function Home() {
 
             <div className="vori-block">
               <h3 className="vori-subhead">
-                <span className="vori-num">05</span>
+                <span className="vori-num">06</span>
                 {brex.accounting.heading}
               </h3>
               <p className="launch-text screens-text">{brex.accounting.text}</p>
@@ -610,7 +638,7 @@ export default function Home() {
 
             <div className="vori-block">
               <h3 className="vori-subhead">
-                <span className="vori-num">06</span>
+                <span className="vori-num">07</span>
                 {brex.cases.heading}
               </h3>
               <p className="launch-text screens-text">{brex.cases.text}</p>
@@ -631,7 +659,7 @@ export default function Home() {
 
             <div className="vori-block">
               <h3 className="vori-subhead">
-                <span className="vori-num">07</span>
+                <span className="vori-num">08</span>
                 {brex.pricing.heading}
               </h3>
               <p className="launch-text screens-text">{brex.pricing.text}</p>

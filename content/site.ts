@@ -588,6 +588,15 @@ export const brex = {
     ],
     statsNote: "Brex enterprise customer averages, July 2023.",
   },
+  ebooks: {
+    heading: "Generated demand with thought leadership for finance leaders",
+    text: "Published ebooks that gave CFOs and controllers a point of view on where spend management was heading, from fixing broken spend processes to automating compliance and putting AI to work in finance.",
+    items: [
+      { image: "/images/brex/brex-ebook-spend.jpg", date: "January 2023", title: "The definitive guide to spend management", text: "Spend management is broken. Traditional approaches haven’t kept up. In this ebook, we evaluate the landscape today — and how to fix it.", href: "https://www.brex.com/resources/the-definitive-guide-to-spend-management-register" },
+      { image: "/images/brex/brex-ebook-compliance.jpg", date: "September 2023", title: "The controller’s guide to automating compliance", text: "Unburden your accounting team with AI-powered compliance automation that lets you close quicker and more accurately. Find out how in this ebook.", href: "https://www.brex.com/resources/the-controllers-guide-to-automating-compliance-register" },
+      { image: "/images/brex/brex-ebook-ai.jpg", date: "September 2023", title: "AI in finance: The human role in AI-powered spend management", text: "AI can amplify human effort in every spend management workflow for greater compliance, accuracy, and speed — here’s how to take advantage.", href: "https://www.brex.com/resources/ai-in-finance-the-human-role-in-ai-powered-spend-management-register" },
+    ],
+  },
   webinars: {
     heading: "Drove pipeline with CFO and controller webinars",
     text: "Built a webinar program that paired Brex leaders with finance leaders from Graphite, Superhuman, Avenue One and others, on the topics controllers care most about: control, automation and compliance.",
