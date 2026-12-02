@@ -271,7 +271,7 @@ export default function Home() {
         </a>
         <nav className="nav-links" aria-label="Main">
           <a href="#about">Bio</a>
-          <a href="#work">Work</a>
+          <a href="#work">Experience</a>
           <div className="nav-dd">
             <a href="#deep" aria-haspopup="true">
               Deep dives
@@ -297,7 +297,7 @@ export default function Home() {
         <MobileMenu
           items={[
             { href: "#about", label: "Bio" },
-            { href: "#work", label: "Work" },
+            { href: "#work", label: "Experience" },
             { href: "#deep", label: "Deep dives", children: deepDives.map((d) => ({ href: `#${d.id}`, label: d.company })) },
             { href: "#services", label: "Services" },
             { href: "#words", label: "Leadership" },
@@ -374,7 +374,7 @@ export default function Home() {
         {/* Work by company */}
         <section id="work" className="container work">
           <div className="work-head">
-            <p className="eyebrow sec-eyebrow">Work</p>
+            <p className="eyebrow sec-eyebrow">Experience</p>
             <h2 className="work-title">
               Led impactful work
               <br />
