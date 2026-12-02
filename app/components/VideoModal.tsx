@@ -42,7 +42,7 @@ function Modal({ id, title, onClose }: { id: string; title: string; onClose: () 
 }
 
 /** Grid of video thumbnails; clicking one plays it in a pop-up over the page. */
-export type VideoItem = { id: string; title: string; caption?: string };
+export type VideoItem = { id: string; title: string; caption?: string; hd?: boolean };
 
 export function VideoGrid({ items, label }: { items: VideoItem[]; label: string }) {
   const [open, setOpen] = useState<VideoItem | null>(null);
@@ -53,7 +53,17 @@ export function VideoGrid({ items, label }: { items: VideoItem[]; label: string 
           <figure key={v.id} className="vcard">
             <button type="button" className="vthumb" onClick={() => setOpen(v)} aria-label={`Play video: ${v.title}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width={480} height={360} />
+              <img
+                src={`https://i.ytimg.com/vi/${v.id}/${v.hd ? "maxresdefault" : "hqdefault"}.jpg`}
+                alt=""
+                loading="lazy"
+                width={v.hd ? 1280 : 480}
+                height={v.hd ? 720 : 360}
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (v.hd && !img.src.includes("hqdefault")) img.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+                }}
+              />
               <span className="vthumb-play" aria-hidden="true">
                 ▶
               </span>

@@ -521,6 +521,112 @@ export type StoryBlock = {
   benefits?: { title: string; promise: string; image: string; plus?: boolean; features: { title: string; text: string }[] }[];
 };
 
+export const brex = {
+  stat: "0→1",
+  title: "software platform that took Brex upmarket",
+  reposition: {
+    heading: "Repositioned Brex from a startup card to a spend platform for midmarket and enterprise",
+    text: "Moved the brand story away from founders and banking and toward finance teams and control, leading with one platform for cards, expenses, reimbursements, travel and bill pay.",
+    before: { image: "/images/brex/brex-before.jpg", label: "Before", alt: "Brex homepage before: Build more, bank less. Finance for founder productivity, everywhere." },
+    after: { image: "/images/brex/brex-after.jpg", label: "After", alt: "Brex homepage after: Control all your spend in one unified platform." },
+    propsHeading: "Landed the three value props that made Brex a leader in the space",
+    props: [
+      { title: "An experience so easy, employees actually comply.", text: "When it’s easy to comply, employees do it. Brex makes it almost effortless with unrivaled automation and Brex Assistant, an AI agent that performs expense tasks and answers employee questions — so your finance team won’t have to.", image: "/images/brex/brex-vp-comply.jpg" },
+      { title: "Everyone stays on budget — in real time.", text: "Provision spend proactively and track actuals versus budgets in real time for greater visibility and control. AI-powered alerts for budget anomalies and overages help keep everyone accountable.", image: "/images/brex/brex-vp-budgets.jpg" },
+      { title: "Built for global spending and multinational operations.", text: "Operate in every country your employees and partners are in with local-currency cards, local billing, and locally funded reimbursements. Brex supports more countries and currencies than anyone else.", image: "/images/brex/brex-vp-global.jpg" },
+    ],
+  },
+  budgets: {
+    heading: "Launched Budgets, the biggest differentiator in spend management",
+    text: "Brought proactive spend control to market, with limits, policies and approvals set before money goes out instead of chased down in expense reports afterward.",
+    hero: { image: "/images/brex/brex-budgets-hero.jpg", alt: "Brex Budgets page hero: All your spend, all in policy." },
+    magicHeading: "Landed the feature messaging",
+    magicTitle: "The magic of budgets.",
+    magicSub: "Here’s how Brex budgets help you work smarter, not harder.",
+    magic: [
+      { title: "Enable any type of spend, on one card.", text: "Cover your team’s travel expenses, operational spend, and annual stipends all from a single place, all on one card.", image: "/images/brex/brex-magic-1.jpg" },
+      { title: "Allow spend limits to be shared.", text: "Let managers divvy up spend limits among their team members — the budget’s controls will still apply.", image: "/images/brex/brex-magic-2.jpg" },
+      { title: "Enable employees to request spend.", text: "Allow employees to easily request new spend limits for approval — with your policy auto-applied.", image: "/images/brex/brex-magic-3.jpg" },
+      { title: "Customize your approval chain.", text: "Designate approvers for each budget, such as managers for T&E and your controller for large procurements.", image: "/images/brex/brex-magic-4.jpg" },
+      { title: "Auto-provision stipends and more.", text: "Save time by issuing spend limits, such as for stipends, to new hires automatically based on role and location.", image: "/images/brex/brex-magic-5.jpg" },
+      { title: "Display amounts in the user’s currency.", text: "Show spend limits and policies in the employee’s local currency and the company’s currency.", image: "/images/brex/brex-magic-6.jpg" },
+    ],
+    narrativeHeading: "Led a new narrative for spend management",
+    narrativeText: "Made the case to CFOs, controllers and finance teams that spend should be controlled before it happens, not reconciled after.",
+    video: { src: "/images/brex/brex-budgets.mp4", poster: "/images/brex/brex-budgets-poster.jpg", caption: "Allocate spend the easy way: set it, customize it, delegate it, share it, use it — and skip the expense reports." },
+    usesHeading: "Proved it through use cases",
+    uses: [
+      { icon: "airplane-takeoff", title: "Business travel", text: "Pre-approve travel budgets for frequent travelers, and allow others to request budgets. Embed custom rules for flights, hotels, and more — and we’ll enforce them. Then employees can book travel right in Brex.", image: "/images/brex/brex-use-travel.jpg" },
+      { icon: "users", title: "Group events", text: "Create a shared budget for group events like offsites and invite unlimited attendees to book their own travel within preset limits. Easily track RSVPs, bookings, and event spend in real time.", image: "/images/brex/brex-use-events.jpg" },
+      { icon: "gift", title: "Stipends and perks", text: "Issue one-time and recurring stipends for L&D, wellness, and other perks — to be spent by Brex card or reimbursement so you only pay for what is used. Embed policies and blocks to ensure the stipend is spent as intended.", image: "/images/brex/brex-use-stipends.jpg" },
+      { icon: "package", title: "Procurements of any size", text: "Sharing a corporate card isn’t ideal. Instead, allow multiple employees to make procurements from a shared budget (such as for marketing), with individual user expenses tracked via their unique card numbers.", image: "/images/brex/brex-use-procurement.jpg" },
+    ],
+  },
+  ai: {
+    heading: "Launched Brex AI as a layer across the platform",
+    text: "Positioned AI as part of every Brex product rather than a bolt-on, and earned finance leaders’ trust in how it works.",
+    archHeading: "Communicated the AI layer and Brex’s approach to AI",
+    arch: { image: "/images/brex/brex-ai-arch.jpg", alt: "Brex Empower platform marketecture with the Brex AI layer across Brex products" },
+    principles: [
+      { icon: "eye", title: "Transparency through trust", text: "Brex is transparent in how AI works to automate workflows, guide reviews, and provide insights." },
+      { icon: "sparkle", title: "Keep users in control", text: "Brex AI acts as an extension of your own decision making, providing the automations and suggestions you want." },
+      { icon: "shield-check", title: "Privacy is paramount", text: "Your data is protected by strict security protocols and is never used to improve third-party AI models." },
+    ],
+    audienceHeading: "Landed value for employees, managers and finance teams",
+    audiences: [
+      { title: "Employees", image: "/images/brex/brex-ai-employees.jpg", alt: "AI for employees: Give every employee their own assistant." },
+      { title: "Managers", image: "/images/brex/brex-ai-managers.jpg", alt: "AI for managers: Review only the expenses that need it." },
+      { title: "Finance teams", image: "/images/brex/brex-ai-finance.jpg", alt: "AI for finance teams: Speed up decision making with AI-powered insights." },
+    ],
+    statsHeading: "Proved the value with customer results",
+    statsTitle: "Automation pays off.",
+    statsSub: "Average efficiency and compliance gains from Brex’s smart spend management solution:",
+    stats: [
+      { icon: "clock", label: "Time", value: "4,000 hours", text: "Average time managers and employees saved per year on compliance." },
+      { icon: "currency-dollar", label: "Money", value: "$250,000", text: "Average total dollars saved per year in compliance reduction efforts." },
+      { icon: "check-circle", label: "Compliance", value: "99%", text: "Average rate of employee compliance with Brex." },
+    ],
+    statsNote: "Brex enterprise customer averages, July 2023.",
+  },
+  webinars: {
+    heading: "Drove pipeline with CFO and controller webinars",
+    text: "Built a webinar program that paired Brex leaders with finance leaders from Graphite, Superhuman, Avenue One and others, on the topics controllers care most about: control, automation and compliance.",
+    items: [
+      { image: "/images/brex/brex-web-1.jpg", title: "How leading companies control their spend", text: "Operations and accounting leaders from Graphite, Triage Staffing and Inter Miami CF on bringing every type of spend under one roof." },
+      { image: "/images/brex/brex-web-2.jpg", date: "May 2023", title: "How leading companies gain control over their spend", text: "Three Brex customers join Brex’s CPO to discuss how the Empower platform lets them see their spend in a new way." },
+      { image: "/images/brex/brex-web-3.jpg", date: "March 2023", title: "Using technology to make life easier for controllers", text: "Two accounting leaders explain how they lighten their load through people, processes and systems." },
+    ],
+  },
+  accounting: {
+    heading: "Led the accounting automation narrative",
+    text: "Partnered with Vidico on a demo video showing how Brex helps finance teams automate the month-end close, from ERP sync to AI-suggested accounting rules.",
+    video: { id: "FGqdQtzLm7c", title: "Brex accounting automation demo, made with Vidico", hd: true },
+    items: [
+      { title: "Easily integrate with any ERP.", text: "Data syncs instantly across platforms, and custom workflows and field mapping cut manual errors and clunky uploads.", image: "/images/brex/brex-acct-erp.jpg" },
+      { title: "Automate your close. Minimize errors.", text: "Automation processes transactions, expedites reconciliation and flags irregularities, so teams can focus on insights and analysis.", image: "/images/brex/brex-acct-close.jpg" },
+      { title: "Manage accounting globally from a single platform.", text: "From a growing business to a multi-entity global organization, Brex streamlines accounting and compliance in one place.", image: "/images/brex/brex-acct-global.jpg" },
+    ],
+  },
+  cases: {
+    heading: "Built credibility with finance teams through case studies",
+    text: "Showed how DoorDash, Superhuman, Scale AI and Avenue One gained visibility and control over spend with Brex.",
+    items: [
+      { image: "/images/brex/brex-case-1.jpg", company: "DoorDash", date: "March 2023", title: "DoorDash enables global spending with built-in controls and improves visibility", text: "DoorDash enables global spending with built-in controls and improves visibility with Brex Empower.", href: "https://www.brex.com/resources/customer/doordash" },
+      { image: "/images/brex/brex-case-2.jpg", company: "Superhuman", date: "March 2023", title: "Superhuman gains visibility and control with Brex’s total spend platform", text: "Superhuman is saving 4 hours per month on expense reporting and keeping teams on budget by switching to Brex for all-in-one expense management.", href: "https://www.brex.com/journal/how-superhuman-gained-real-time-control-over-spend" },
+      { image: "/images/brex/brex-case-3.jpg", company: "Scale AI", date: "October 2022", title: "Scale AI scales faster with Brex Empower", text: "Scale AI grew from a few employees to 700 and enabled its teams to spend smart and move fast worldwide with Brex Empower.", href: "https://www.brex.com/resources/customer/scale-ai" },
+      { image: "/images/brex/brex-case-4.jpg", company: "Avenue One", date: "September 2022", title: "Avenue One drives automation and data accuracy with Brex Empower and NetSuite", text: "With the direct integration, Avenue One mapped its GL account tree into Brex, automating the flow of data for speed and accuracy.", href: "https://www.brex.com/resources/customer/avenue-one" },
+    ],
+  },
+  pricing: {
+    heading: "Introduced Brex’s first SaaS pricing page",
+    text: "Built the page to help startups, midmarket and enterprise companies find the right solution for them, packaging the platform into three plans: Essentials, Premium and Enterprise.",
+    image: "/images/brex-pricing.jpg",
+    alt: "Brex pricing page: Essentials, Premium and Enterprise plans",
+    href: "https://www.brex.com/pricing",
+    linkLabel: "Visit pricing page",
+  },
+};
+
 export const highlights: Highlight[] = [
   {
     company: "Square Invoices",

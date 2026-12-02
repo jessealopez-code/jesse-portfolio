@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { bio, chapters, highlights, links, principles, services, site, vori } from "@/content/site";
+import { bio, brex, chapters, highlights, links, principles, services, site, vori } from "@/content/site";
 import LogoMarquee from "./components/LogoMarquee";
 import Placeholder from "./components/Placeholder";
 import WebsiteStack from "./components/WebsiteStack";
@@ -22,6 +22,7 @@ import MobileMenu from "./components/MobileMenu";
 import ContactForm from "./components/ContactForm";
 import Magazine from "./components/Magazine";
 import BenefitExplorer from "./components/BenefitExplorer";
+import BrexTabs from "./components/BrexTabs";
 import ImageZoom from "./components/ImageZoom";
 import AnchorFix from "./components/AnchorFix";
 import StickyHeader from "./components/StickyHeader";
@@ -396,6 +397,252 @@ export default function Home() {
                 </Collapsible>
               </div>
             ))}
+          </section>
+
+          {/* Brex deep dive */}
+          <section className="container vori brx" id="deep-brex" aria-labelledby="brex-title">
+            <div className="highlight-head">
+              <span className="highlight-stat">{brex.stat}</span>
+              <div className="vori-headline">
+                <h2 id="brex-title" className="highlight-title">
+                  {brex.title}
+                </h2>
+              </div>
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">01</span>
+                {brex.reposition.heading}
+              </h3>
+              <p className="launch-text screens-text">{brex.reposition.text}</p>
+              <BeforeAfter before={brex.reposition.before} after={brex.reposition.after} />
+            </div>
+
+            <Collapsible>
+            <div className="vori-block brx-cont">
+              <h4 className="brx-sub">{brex.reposition.propsHeading}</h4>
+              <CardRail className="vori-grid-3 brx-props" label="Brex value props">
+                {brex.reposition.props.map((v) => (
+                  <article key={v.title} className="card brx-card">
+                    <div className="brx-card-img">
+                      <img src={v.image} alt="" loading="lazy" {...imgDims(v.image)} />
+                    </div>
+                    <div className="card-body">
+                      <h4>{v.title}</h4>
+                      <p>{v.text}</p>
+                    </div>
+                  </article>
+                ))}
+              </CardRail>
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">02</span>
+                {brex.budgets.heading}
+              </h3>
+              <p className="launch-text screens-text">{brex.budgets.text}</p>
+              <div className="brx-frame" data-reveal>
+                <img src={brex.budgets.hero.image} alt={brex.budgets.hero.alt} loading="lazy" {...imgDims(brex.budgets.hero.image)} />
+              </div>
+
+              <h4 className="brx-sub">
+                <span className="brx-letter">a</span>
+                {brex.budgets.magicHeading}
+              </h4>
+              <div className="brx-magic-head">
+                <p className="brx-magic-title">{brex.budgets.magicTitle}</p>
+                <p className="brx-magic-sub">{brex.budgets.magicSub}</p>
+              </div>
+              <CardRail className="brx-magic" label="The magic of budgets">
+                {brex.budgets.magic.map((m) => (
+                  <article key={m.title} className="brx-m">
+                    <div className="brx-m-img">
+                      <img src={m.image} alt="" loading="lazy" {...imgDims(m.image)} />
+                    </div>
+                    <h5>{m.title}</h5>
+                    <p>{m.text}</p>
+                  </article>
+                ))}
+              </CardRail>
+
+              <h4 className="brx-sub">
+                <span className="brx-letter">b</span>
+                {brex.budgets.narrativeHeading}
+              </h4>
+              <p className="launch-text brx-subtext">{brex.budgets.narrativeText}</p>
+              <div className="brx-narr">
+                <figure className="brx-video">
+                  <video
+                    src={brex.budgets.video.src}
+                    poster={brex.budgets.video.poster}
+                    controls
+                    playsInline
+                    muted
+                    loop
+                    autoPlay
+                    preload="metadata"
+                  />
+                  <figcaption>{brex.budgets.video.caption}</figcaption>
+                </figure>
+              </div>
+
+              <h4 className="brx-sub">
+                <span className="brx-letter">c</span>
+                {brex.budgets.usesHeading}
+              </h4>
+              <BrexTabs items={brex.budgets.uses} label="Budgets use cases" variant="rows" />
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">03</span>
+                {brex.ai.heading}
+              </h3>
+              <p className="launch-text screens-text">{brex.ai.text}</p>
+
+              <h4 className="brx-sub">
+                <span className="brx-letter">a</span>
+                {brex.ai.archHeading}
+              </h4>
+              <div className="brx-arch" data-reveal>
+                <img src={brex.ai.arch.image} alt={brex.ai.arch.alt} loading="lazy" data-zoom {...imgDims(brex.ai.arch.image)} />
+              </div>
+              <div className="brx-princ" data-reveal>
+                {brex.ai.principles.map((p) => (
+                  <div key={p.title} className="brx-pr">
+                    <svg
+                      className="brx-pr-icon"
+                      viewBox="0 0 256 256"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      dangerouslySetInnerHTML={{ __html: icons[p.icon] ?? "" }}
+                    />
+                    <h5>{p.title}</h5>
+                    <p>{p.text}</p>
+                  </div>
+                ))}
+              </div>
+
+              <h4 className="brx-sub">
+                <span className="brx-letter">b</span>
+                {brex.ai.audienceHeading}
+              </h4>
+              <BrexTabs items={brex.ai.audiences} label="Brex AI by audience" variant="shots" />
+
+              <h4 className="brx-sub">
+                <span className="brx-letter">c</span>
+                {brex.ai.statsHeading}
+              </h4>
+              <div className="brx-stats" data-reveal>
+                <p className="brx-stats-title">{brex.ai.statsTitle}</p>
+                <p className="brx-stats-sub">{brex.ai.statsSub}</p>
+                <div className="brx-stats-row">
+                  {brex.ai.stats.map((st) => (
+                    <div key={st.label} className="brx-stat">
+                      <span className="brx-stat-top">
+                        <svg
+                          viewBox="0 0 256 256"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          dangerouslySetInnerHTML={{ __html: icons[st.icon] ?? "" }}
+                        />
+                        {st.label}
+                      </span>
+                      <span className="brx-stat-value">{st.value}</span>
+                      <span className="brx-stat-text">{st.text}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="brx-stats-note">{brex.ai.statsNote}</p>
+              </div>
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">04</span>
+                {brex.webinars.heading}
+              </h3>
+              <p className="launch-text screens-text">{brex.webinars.text}</p>
+              <CardRail className="vori-grid-3" label="Brex webinars">
+                {brex.webinars.items.map((w) => (
+                  <article key={w.title} className="card brx-card">
+                    <div className="brx-card-img brx-card-img--web">
+                      <img src={w.image} alt="" loading="lazy" {...imgDims(w.image)} />
+                    </div>
+                    <div className="card-body">
+                      <span className="brx-meta">
+                        <span className="ad-tag">Webinar</span>
+                        {w.date ? <span>{w.date}</span> : null}
+                      </span>
+                      <h4>{w.title}</h4>
+                      <p>{w.text}</p>
+                    </div>
+                  </article>
+                ))}
+              </CardRail>
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">05</span>
+                {brex.accounting.heading}
+              </h3>
+              <p className="launch-text screens-text">{brex.accounting.text}</p>
+              <div className="brx-acct-video">
+                <VideoGrid items={[brex.accounting.video]} label="Brex accounting automation video" />
+              </div>
+              <CardRail className="vori-grid-3" label="Accounting automation">
+                {brex.accounting.items.map((a) => (
+                  <article key={a.title} className="card brx-card">
+                    <div className="brx-card-img">
+                      <img src={a.image} alt="" loading="lazy" {...imgDims(a.image)} />
+                    </div>
+                    <div className="card-body">
+                      <h4>{a.title}</h4>
+                      <p>{a.text}</p>
+                    </div>
+                  </article>
+                ))}
+              </CardRail>
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">06</span>
+                {brex.cases.heading}
+              </h3>
+              <p className="launch-text screens-text">{brex.cases.text}</p>
+              <CardRail className="brx-cases" label="Brex case studies">
+                {brex.cases.items.map((c) => (
+                  <article key={c.title} className="brx-case">
+                    <img src={c.image} alt={`${c.company} logo`} loading="lazy" {...imgDims(c.image)} />
+                    <span className="brx-date">{c.date}</span>
+                    <h5>{c.title}</h5>
+                    <p>{c.text}</p>
+                    <SmartLink href={c.href} className="highlight-link">
+                      Read the story →
+                    </SmartLink>
+                  </article>
+                ))}
+              </CardRail>
+            </div>
+
+            <div className="vori-block">
+              <h3 className="vori-subhead">
+                <span className="vori-num">07</span>
+                {brex.pricing.heading}
+              </h3>
+              <p className="launch-text screens-text">{brex.pricing.text}</p>
+              <div className="brx-frame" data-reveal>
+                <img src={brex.pricing.image} alt={brex.pricing.alt} loading="lazy" data-zoom {...imgDims(brex.pricing.image)} />
+              </div>
+              <SmartLink href={brex.pricing.href} className="highlight-link">
+                {brex.pricing.linkLabel} →
+              </SmartLink>
+            </div>
+            </Collapsible>
           </section>
 
           {/* Vori spotlight */}
