@@ -7,7 +7,7 @@ import { imgDims } from "@/lib/dims";
 type Side = { image: string; label: string; alt: string };
 
 /** Desktop: the two images side by side. Phones: one image with a drag handle to compare. */
-export default function BeforeAfter({ before, after }: { before: Side; after: Side }) {
+export default function BeforeAfter({ before, after, hint }: { before: Side; after: Side; hint?: string }) {
   const [pos, setPos] = useState(50);
   const box = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -96,7 +96,7 @@ export default function BeforeAfter({ before, after }: { before: Side; after: Si
           aria-label={`Drag to compare ${before.label} and ${after.label}`}
         />
       </div>
-      <p className="ba-hint">Drag to compare {before.label} and {after.label}</p>
+      <p className="ba-hint">{hint ?? `Drag to compare ${before.label} and ${after.label}`}</p>
     </>
   );
 }

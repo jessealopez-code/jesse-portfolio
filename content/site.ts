@@ -526,7 +526,8 @@ export const brex = {
   title: "software platform that took Brex upmarket",
   reposition: {
     heading: "Repositioned Brex from a startup card to a spend platform for midmarket and enterprise",
-    text: "Rewrote the homepage hero to move the brand story away from founders and banking and toward finance teams and control, leading with one platform for cards, expenses, reimbursements, travel and bill pay.",
+    text: "Repositioned brex.com from banking for founders to spend management for finance teams at midmarket and enterprise companies, leading with one platform for cards, expenses, reimbursements, travel and bill pay.",
+    hint: "Drag to compare the homepage hero, before and after",
     before: { image: "/images/brex/brex-before.jpg", label: "Before", alt: "Brex homepage hero before: Build more, bank less. Finance for founder productivity, everywhere." },
     after: { image: "/images/brex/brex-after.jpg", label: "After", alt: "Brex homepage hero after: Control all your spend in one unified platform." },
     propsHeading: "Landed the three value props that made Brex a leader in the space",

@@ -447,7 +447,7 @@ export default function Home() {
                 {brex.reposition.heading}
               </h3>
               <p className="launch-text screens-text">{brex.reposition.text}</p>
-              <BeforeAfter before={brex.reposition.before} after={brex.reposition.after} />
+              <BeforeAfter before={brex.reposition.before} after={brex.reposition.after} hint={brex.reposition.hint} />
             </div>
 
             <Collapsible>
