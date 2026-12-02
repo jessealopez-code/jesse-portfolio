@@ -542,7 +542,7 @@ export const brex = {
   summary: {
     challenge: "Known as a corporate card for startups, Brex needed to win midmarket and enterprise finance teams with a paid software platform.",
     did: "Repositioned brex.com around spend management, launched Budgets and Brex AI, built demand with ebooks, webinars and case studies, and introduced the first SaaS pricing page.",
-    result: "A full-funnel story for Brex’s new software business, from the homepage hero to pricing, built for CFOs and controllers.",
+    result: "Within a year of launch, Brex reached $100M ARR across Empower and business accounts, with enterprise customers like Coinbase, DoorDash and Indeed.",
   },
   reposition: {
     heading: "Repositioned Brex from a startup card to a spend platform for midmarket and enterprise",
