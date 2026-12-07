@@ -288,7 +288,7 @@ export const vori = {
   summary: {
     challenge: "Build a full marketing engine for a grocery operating system, as a team of one.",
     did: "Rebuilt vori.com, ran Meta campaigns with Pearmill, placed stories in trade press, relaunched the blog, launched Chip and drove adoption with email, using AI workflows to ship at scale.",
-    result: "Every stage of the funnel covered by one marketer, including a page for all 35 of 2026’s releases built mostly in one Claude project.",
+    result: "A full-funnel engine run by one marketer: ads, press, content, launches and lifecycle email.",
   },
   subtitle: "",
   chip: {
