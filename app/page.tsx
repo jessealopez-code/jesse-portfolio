@@ -101,6 +101,26 @@ const renderHighlight = (h: Highlight) => (
                     {h.link.label} →
                   </SmartLink>
                 ) : null}
+                {h.quote ? (
+                  <figure className="pq" data-reveal>
+                    <div className="pq-stat">
+                      <span className="pq-num">{h.quote.stat}</span>
+                      <span className="pq-label">{h.quote.statLabel}</span>
+                    </div>
+                    <div className="pq-body">
+                      <span className="pq-mark" aria-hidden="true">“</span>
+                      <blockquote>{h.quote.text}</blockquote>
+                      <figcaption>
+                        <span>
+                          {h.quote.source} · {h.quote.date}
+                        </span>
+                        <SmartLink href={h.quote.href} className="highlight-link pq-link">
+                          Read the letter →
+                        </SmartLink>
+                      </figcaption>
+                    </div>
+                  </figure>
+                ) : null}
                 {(() => {
                   // Numbered story blocks; the App Store screens block can sit anywhere in the sequence (screensAfter).
                   const base = h.headline ? 1 : 0;

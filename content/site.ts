@@ -505,6 +505,7 @@ export type Highlight = {
     items: { title: string; text: string; image: string; href: string; linkLabel: string }[];
   };
   summary?: Summary;
+  quote?: { stat: string; statLabel: string; text: string; source: string; date: string; href: string };
 };
 
 /** Three-line recap at the top of each deep dive, for readers who skim. */
@@ -675,6 +676,14 @@ export const highlights: Highlight[] = [
       "Crafted a user-centric homepage that doubled website conversion rates.",
       "Optimized web copy for SEO, soaring from #15 to #1 for most trafficked keyword in product category.",
     ],
+    quote: {
+      stat: "$12B",
+      statLabel: "in GPV over 12 months, up nearly 2× in two years",
+      text: "Square Invoices has experienced strong growth, processing $12 billion in GPV over the last 12 months, up nearly 2x from two years ago.",
+      source: "Square Q3 2021 Shareholder Letter",
+      date: "November 2021",
+      href: "https://sec.gov/Archives/edgar/data/1512673/000119312521320142/d28620dex991.htm",
+    },
     link: {
       label: "Review 2019 vs 2021 Invoices evolution",
       href: "https://web.archive.org/web/diff/20190830034015/20211101082459/https:/squareup.com/us/en/invoices",

@@ -4000,3 +4000,30 @@ button.brx-card-cta { align-self: flex-start; background: none; border: 0; paddi
 .hero-social .hs-li { width: 26px; height: 26px; }
 @media (min-width: 768px) { .vori > .dsum { margin-top: -52px; } }
 @media (max-width: 767px) { .vori > .dsum { margin-top: -28px; } }
+
+/* ── Pull quote with stat (Square: shareholder letter) ── */
+.pq {
+  margin: 32px 0 8px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr);
+  border-radius: 22px; overflow: hidden; background: #121212; color: #f3eee6;
+  box-shadow: 0 24px 50px rgba(18, 18, 18, 0.18); position: relative;
+}
+.pq-stat {
+  padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  background: radial-gradient(120% 120% at 0% 0%, #3f74e6 0%, #2563d9 45%, #183e96 100%);
+}
+.pq-num { font-family: var(--display); font-weight: 800; font-size: clamp(64px, 7vw, 96px); line-height: 0.9; letter-spacing: -0.04em; color: #fff; }
+.pq-label { font-size: 16px; line-height: 1.4; color: rgba(255, 255, 255, 0.85); max-width: 240px; }
+.pq-body { position: relative; padding: 40px 44px 36px 44px; display: flex; flex-direction: column; gap: 22px; justify-content: center; }
+.pq-mark { position: absolute; top: -10px; left: 30px; font-family: var(--display); font-weight: 800; font-size: 150px; line-height: 1; color: #8ec5ff; opacity: 0.25; }
+.pq blockquote { position: relative; margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.32; letter-spacing: -0.015em; color: #f3eee6; }
+.pq figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; font-size: 14px; color: rgba(243, 238, 230, 0.65); border-top: 1px solid rgba(243, 238, 230, 0.12); padding-top: 16px; }
+.pq .pq-link { color: #8ec5ff; font-size: 15px; }
+@media (max-width: 767px) {
+  .pq { grid-template-columns: 1fr; }
+  .pq-stat { padding: 26px 24px; flex-direction: row; align-items: center; gap: 16px; }
+  .pq-num { font-size: 56px; }
+  .pq-label { font-size: 14.5px; }
+  .pq-body { padding: 26px 24px 22px; }
+  .pq-mark { font-size: 110px; left: 14px; top: -6px; }
+  .pq blockquote { font-size: 20px; }
+}
